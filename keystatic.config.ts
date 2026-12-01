@@ -30,7 +30,7 @@ export default config({
       path: 'src/content/settings/',
       format: { data: 'json' },
       schema: {
-        upworkProfile: fields.url({
+        upworkProfile: fields.text({
           label: 'Upwork agency profile URL',
           description:
             'Leave empty to hide all Upwork links across the site. Adding it shows the profile buttons on the packages page.',
@@ -158,7 +158,7 @@ export default config({
           label: 'Turnaround',
           description: 'Shown as a chip — e.g. "2 weeks", "1–2 weeks per locale", "Ongoing".',
         }),
-        url: fields.url({
+        url: fields.text({
           label: 'Upwork catalog URL',
           description:
             'Leave empty until the listing is live. The card then says "Ask us to scope it" and points at the contact page instead of a dead link.',
