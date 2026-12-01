@@ -111,11 +111,11 @@ const schema = {
   <section class="dark">
     <div class="glow"></div>
     <div class="wrap">
-      <div class="statrow">
+      <div class="nums">
         {stats.map((s) => (
-          <div class="stat r">
-            <span class="num">{s.to}{s.suffix ?? ''}</span>
-            <span class="lab">{s.label}</span>
+          <div>
+            <div class="num" data-to={s.to} data-suffix={s.suffix ?? ''}>0</div>
+            <div class="nl">{s.label}</div>
           </div>
         ))}
       </div>
@@ -124,14 +124,25 @@ const schema = {
 
   <section class="light">
     <div class="wrap">
-      <div class="head">
-        <p class="eye">What we do</p>
-        <h2>Three lines, one delivery team</h2>
-        <p>
-          The same engineers, standards and review discipline run through all three. That is deliberate —
-          it is why a staffing engagement can turn into a project, and why a project can hand over cleanly
-          to people we placed.
-        </p>
+      <div class="headrow">
+        <div class="head">
+          <p class="eye">What we do</p>
+          <h2>Three lines, one delivery team.</h2>
+          <p>
+            The same engineers, standards and review discipline run through all three — which is why a
+            staffing engagement can turn into a project, and a project can hand over cleanly to people
+            we placed.
+          </p>
+        </div>
+        <div class="aside r">
+          <span class="k">At a glance</span>
+          <ul>
+            <li><span>Service lines</span><span>{serviceCount}</span></li>
+            <li><span>Products built in-house</span><span>{productCount}</span></li>
+            <li><span>Offices</span><span>{company.offices.length}</span></li>
+            <li><span>Delivering since</span><span>{company.founded}</span></li>
+          </ul>
+        </div>
       </div>
       <div class="cards">
         <a class="c" href="/services" style="text-decoration:none;color:inherit;display:block">
@@ -157,9 +168,20 @@ const schema = {
 
   <section class="light" style="background:var(--mist)">
     <div class="wrap">
-      <div class="head">
-        <p class="eye">How we got here</p>
-        <h2>Since 2023</h2>
+      <div class="headrow">
+        <div class="head">
+          <p class="eye">How we got here</p>
+          <h2>Since 2023.</h2>
+          <p>Three and a half years from first engagement to products running inside government departments.</p>
+        </div>
+        <div class="aside r">
+          <span class="k">Where it stands</span>
+          <ul>
+            <li><span>Engineers engaged</span><span>100+</span></li>
+            <li><span>Placements made</span><span>250+</span></li>
+            <li><span>Projects delivered</span><span>70+</span></li>
+          </ul>
+        </div>
       </div>
       <ol class="tl r">
         {timeline.map((t) => (
@@ -177,13 +199,22 @@ const schema = {
 
   <section class="light">
     <div class="wrap">
-      <div class="head">
-        <p class="eye">How we work</p>
-        <h2>AI writes the code. We make sure you still own it.</h2>
-        <p>
-          We build with AI deliberately, and the discipline around it is the product. Four rules hold on
-          every engagement.
-        </p>
+      <div class="headrow">
+        <div class="head">
+          <p class="eye">How we work</p>
+          <h2>AI writes it. You still own it.</h2>
+          <p>
+            We build with AI deliberately, and the discipline around it is the product. Four rules hold
+            on every engagement.
+          </p>
+        </div>
+        <div class="aside r">
+          <span class="k">The test we hold ourselves to</span>
+          <p>
+            If every AI tool disappeared tomorrow, your software would carry on and your team could
+            extend it. That is the difference between fast and disposable.
+          </p>
+        </div>
       </div>
       <div class="cards">
         {principles.map((p) => (
@@ -200,7 +231,7 @@ const schema = {
     <div class="wrap">
       <div class="head">
         <p class="eye">Who runs it</p>
-        <h2>Founders</h2>
+        <h2>Founders.</h2>
       </div>
       <div class="cards">
         {founders.map((f) => (
@@ -218,7 +249,7 @@ const schema = {
     <div class="wrap">
       <div class="head">
         <p class="eye">Where we are</p>
-        <h2>Three offices</h2>
+        <h2>Where we work.</h2>
         <p>
           Registered in Punjab, delivering from Zirakpur, Noida and Hamirpur, and working with clients
           across India, the Gulf, Europe and North America.
