@@ -7,13 +7,13 @@ import { config, collection, singleton, fields } from '@keystatic/core';
    Local development uses the filesystem (storage kind 'local').
    Production uses GitHub; set KEYSTATIC_GITHUB_REPO to "owner/repo". */
 
-const repo = (process.env.KEYSTATIC_GITHUB_REPO ?? '') as `${string}/${string}`;
+/* The repository is needed when this config is bundled, not at runtime, so it
+   is written here rather than read from an environment variable — the build
+   runs in GitHub Actions, which does not have the Worker's secrets. */
+const repo = 'Acmedian/NewWebsite' as `${string}/${string}`;
 
 export default config({
-  storage:
-    import.meta.env?.DEV || process.env.NODE_ENV === 'development' || !repo
-      ? { kind: 'local' }
-      : { kind: 'github', repo },
+  storage: import.meta.env?.DEV ? { kind: 'local' } : { kind: 'github', repo },
 
   ui: {
     brand: { name: 'Acmedian' },
