@@ -1,0 +1,11 @@
+{
+  "title": "Manual and automation QA testing",
+  "service": "functional-testing",
+  "blurb": "Manual and automation QA for web and mobile — test cases traced to your requirements, exploratory sessions that find what no script was written for, and automation of the regression paths stable enough to be worth it.",
+  "includes": [
+    "Test plan and traceable test cases Exploratory testing with documented findings Cross-browser and device coverage Defect reports with steps, environment and evidence Automation of stable regression paths"
+  ],
+  "turnaround": "By Sprint",
+  "url": "https://www.upwork.com/services/product/development-it-quality-manual-and-automation-qa-testing-services-1408386150873477120?ref=project_share",
+  "order": 5
+}
