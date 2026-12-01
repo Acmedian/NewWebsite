@@ -1,20 +1,270 @@
 ---
 import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
+import Wave from '../components/Wave.astro';
 import { company } from '../data/site.js';
+
+/* Locations. `map` is the query Google Maps resolves; the embed only
+   loads once the visitor asks for it. */
+const locations = [
+  {
+    name: 'Zirakpur',
+    tag: 'Delivery office',
+    lines: ['25, 26, 27 Citi Plaza', 'Peer Mushalla, Zirakpur', 'Punjab 140603'],
+    map: '25, 26, 27 Citi Plaza, Peer Mushalla, Zirakpur, Punjab',
+    primary: true,
+  },
+  {
+    name: 'Mohali',
+    tag: 'Registered office',
+    lines: ['Shop No. 25, Upper G.F., City Plaza', 'Peer Muchalla, Dhakoli, Derabassi', 'Mohali 160104, Punjab'],
+    map: 'City Plaza, Peer Muchalla, Dhakoli, Derabassi, Mohali, Punjab 160104',
+  },
+  {
+    name: 'Noida',
+    tag: 'Delivery office',
+    lines: ['Uttar Pradesh'],
+    map: 'Noida, Uttar Pradesh',
+  },
+  {
+    name: 'Hamirpur',
+    tag: 'Operational office',
+    lines: ['Himachal Pradesh'],
+    map: 'Hamirpur, Himachal Pradesh',
+  },
+];
+
+const primary = locations.find((l) => l.primary);
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(primary.map)}&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(primary.map)}`;
+
+const reasons = [
+  {
+    h: 'A scope to price',
+    p: 'Tell us what you are shipping and when. You get a scope and a number, with the assumptions written down.',
+    cta: { href: '/packages', label: 'Or start from a fixed-scope package →' },
+  },
+  {
+    h: 'A role you cannot fill',
+    p: 'Describe the role and the seniority. Candidates are pre-screened before a CV reaches you.',
+    cta: { href: '/staffing', label: 'How staffing works →' },
+  },
+  {
+    h: 'A product walkthrough',
+    p: 'Veda, QURA or any of the eleven. A working demo against your own content, not a slide deck.',
+    cta: { href: '/products', label: 'See the products →' },
+  },
+  {
+    h: 'A tender or empanelment',
+    p: 'We are GeM-registered and hold the registrations most public-sector procurement asks for.',
+    cta: { href: '/government', label: 'Public sector work →' },
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  mainEntity: {
+    '@type': 'Organization',
+    name: company.legal,
+    email: company.email,
+    telephone: company.phone,
+    address: locations.map((l) => ({
+      '@type': 'PostalAddress',
+      name: l.name,
+      streetAddress: l.lines.join(', '),
+      addressCountry: 'IN',
+    })),
+  },
+};
 ---
-<Base title="Contact" description="Talk to Acmedian Technologies about QA, software engineering, staffing or a product walkthrough." canonical="/contact">
-  <section class="hero">
+<Base
+  title="Contact"
+  description="Talk to Acmedian Technologies about QA, software engineering, staffing or a product walkthrough. Offices in Zirakpur, Mohali, Noida and Hamirpur."
+  canonical="/contact"
+  schema={schema}
+>
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,52px)">
     <Field />
     <div class="wrap">
       <p class="eye">Contact</p>
       <h1 class="big split" style="font-size:clamp(38px,7vw,92px)">Talk to us.</h1>
-      <p class="lede r">A scope, a role you can't fill, or a product you'd like to see working.</p>
+      <p class="lede r">
+        A scope, a role you cannot fill, or a product you would like to see working. We answer within
+        one working day, and you will be talking to someone who can actually scope the work.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn ghost" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+      <p class="r hours">Monday to Friday, 9:30am – 6:30pm IST (UTC+5:30)</p>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">What brings you here</p>
+        <h2>Four reasons people write</h2>
+      </div>
       <div class="cards">
-        <div class="c r"><h3>Email</h3><p><a href={`mailto:${company.email}`}>{company.email}</a></p></div>
-        <div class="c r"><h3>Phone</h3><p><a href={`tel:${company.phoneHref}`}>{company.phone}</a></p></div>
-        <div class="c r"><h3>Office</h3><p>{company.office}</p></div>
+        {reasons.map((r) => (
+          <div class="c r">
+            <h3>{r.h}</h3>
+            <p>{r.p}</p>
+            <a class="go" href={r.cta.href}>{r.cta.label}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Where we are</p>
+        <h2>Four locations</h2>
+        <p>Registered in Punjab. Delivery from Zirakpur, Noida and Hamirpur.</p>
+      </div>
+
+      <div class="locgrid r">
+        <div class="loclist">
+          {locations.map((l) => (
+            <div class="loc">
+              <div class="lochead">
+                <h3>{l.name}</h3>
+                <span class="tag">{l.tag}</span>
+              </div>
+              <address>
+                {l.lines.map((line) => <span>{line}</span>)}
+              </address>
+              <a
+                class="go"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.map)}`}
+                target="_blank"
+                rel="noopener"
+              >Open in Maps ↗</a>
+            </div>
+          ))}
+        </div>
+
+        <figure class="mapwrap">
+          <button type="button" class="mapfacade" data-src={mapSrc} aria-label={`Load a map of the ${primary.name} office`}>
+            <span class="pin" aria-hidden="true"></span>
+            <span class="maplabel">
+              <strong>{primary.name} office</strong>
+              <span>Tap to load the map</span>
+            </span>
+          </button>
+          <figcaption>
+            Loads Google Maps only when you ask, so nothing third-party runs otherwise.
+            <a href={mapLink} target="_blank" rel="noopener">Open in Maps ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Company</p>
+        <h2>Registration details</h2>
+        <p>What procurement and finance teams usually ask for.</p>
+      </div>
+      <dl class="reg r">
+        <div><dt>Legal name</dt><dd>{company.legal}</dd></div>
+        <div><dt>CIN</dt><dd>{company.cin}</dd></div>
+        <div><dt>GSTIN</dt><dd>{company.gstin}</dd></div>
+        <div><dt>LIN</dt><dd>{company.lin}</dd></div>
+        <div><dt>Registered office</dt><dd>{company.registered}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:22ch">Hiring, or looking to be hired?</h2>
+      <p class="r" style="margin-top:18px;max-width:56ch;font-size:clamp(16px,1.4vw,19px)">
+        Open positions, CV submissions and vendor empanelment all have their own forms.
+      </p>
+      <div class="ctarow r">
+        <a class="btn line" href="/staffing/open-positions"><span>Open positions</span></a>
+        <a class="btn line" href="/staffing/submit-cv"><span>Submit your CV</span></a>
+        <a class="btn line" href="/staffing/vendor-empanelment"><span>Vendor empanelment</span></a>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  /* Swap the facade for the real map only on click. */
+  document.querySelectorAll('.mapfacade').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = b.dataset.src;
+      f.loading = 'lazy';
+      f.title = 'Office location map';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.setAttribute('allowfullscreen', '');
+      b.replaceWith(f);
+    });
+  });
+</script>
+
+<style>
+  .hours{margin-top:clamp(16px,2vw,22px);font-size:14.5px;color:var(--muted)}
+
+  .locgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+    gap:clamp(18px,2.4vw,32px);margin-top:clamp(28px,4vw,46px);align-items:start}
+
+  .loclist{display:grid;gap:clamp(12px,1.4vw,16px)}
+  .loc{background:var(--glass);border:1px solid var(--glassline);border-radius:var(--radius);
+    padding:clamp(18px,2.2vw,26px);
+    backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+  .lochead{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+  .loc h3{font-size:clamp(19px,1.8vw,23px);font-weight:400}
+  .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);
+    border:1px solid var(--glassline);border-radius:999px;padding:4px 10px;background:rgba(255,255,255,.5)}
+  .loc address{font-style:normal;display:grid;margin-top:10px;color:var(--slate);
+    font-size:clamp(14.5px,1.1vw,16px);line-height:1.6}
+  .loc .go{display:inline-block;margin-top:12px;font-size:14.5px;color:var(--signal);
+    text-decoration:none;font-weight:500}
+  .loc .go:hover{text-decoration:underline}
+
+  .mapwrap{margin:0}
+  .mapwrap iframe{width:100%;height:clamp(300px,42vw,460px);border:1px solid var(--glassline);
+    border-radius:var(--radius);display:block}
+  .mapfacade{width:100%;height:clamp(300px,42vw,460px);border:1px solid var(--glassline);
+    border-radius:var(--radius);cursor:pointer;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px circle at 30% 20%,rgba(7,122,132,.14),transparent 60%),
+      linear-gradient(160deg,#eef8f9,#dceef0);
+    transition:transform .4s cubic-bezier(.2,.7,.3,1),box-shadow .4s}
+  .mapfacade:hover{transform:translateY(-3px);box-shadow:0 26px 50px -30px rgba(11,23,24,.45)}
+  .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    background:var(--signal);box-shadow:0 10px 22px -10px rgba(5,96,106,.8);position:relative}
+  .pin::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+  .maplabel{display:grid;gap:4px;text-align:center}
+  .maplabel strong{font-size:clamp(17px,1.5vw,20px);font-weight:500;color:var(--body)}
+  .maplabel span{font-size:14px;color:var(--slate)}
+  .mapwrap figcaption{margin-top:10px;font-size:13px;color:var(--muted)}
+  .mapwrap figcaption a{color:var(--signal);text-decoration:none;margin-left:6px}
+  .mapwrap figcaption a:hover{text-decoration:underline}
+
+  .reg{margin-top:clamp(26px,3.4vw,40px);display:grid;gap:0;max-width:760px}
+  .reg > div{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:clamp(14px,2vw,28px);
+    padding:14px 0;border-top:1px solid var(--glassline)}
+  .reg dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    padding-top:3px}
+  .reg dd{margin:0;color:var(--slate);font-size:clamp(14.5px,1.15vw,16.5px);line-height:1.6}
+  @media (max-width:560px){
+    .reg > div{grid-template-columns:1fr;gap:4px}
+  }
+</style>

@@ -1,15 +1,273 @@
 ---
 import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
+import Wave from '../components/Wave.astro';
+import { company, stats, serviceGroups, products } from '../data/site.js';
+
+const timeline = [
+  {
+    when: 'June 2023',
+    what: 'Acmedian begins delivering',
+    detail:
+      'Founded by engineers who had spent two decades inside QA delivery for large product companies, and wanted to run it differently.',
+  },
+  {
+    when: '2024',
+    what: 'Incorporated, and the staffing line opens',
+    detail:
+      'Acmedian Technologies Private Limited is registered in Punjab. Dedicated engineers start going out to client teams alongside the project work.',
+  },
+  {
+    when: '2025',
+    what: 'Offices in Noida and Hamirpur',
+    detail:
+      'Delivery moves closer to clients in the NCR, and an operational office opens in Himachal Pradesh for public-sector work.',
+  },
+  {
+    when: '2026',
+    what: 'Eleven products, and government deployments running',
+    detail:
+      'Platforms we built are in use inside government departments. Veda and QURA move from internal tools to products in their own right.',
+  },
+];
+
+const principles = [
+  {
+    h: 'Brainstorm before building',
+    p: 'The architecture is argued out first, with AI as a thinking partner rather than an author. Most of the cost of a bad decision is paid months later, by somebody else.',
+  },
+  {
+    h: 'Module by module',
+    p: 'Code is generated in pieces small enough that an engineer reads, understands and integrates each one before the next begins. Nobody on the team ships something they could not explain.',
+  },
+  {
+    h: 'Verified as it goes',
+    p: 'Tests are written alongside the code, not retrofitted once the intent has been forgotten. We are a QA company first; it would be strange to do otherwise.',
+  },
+  {
+    h: 'Yours when we leave',
+    p: 'The repository is yours from the first commit. If every AI tool disappeared tomorrow, your software would carry on and your team could extend it. That is the whole test.',
+  },
+];
+
+const founders = [
+  {
+    name: 'Akhil Bansal',
+    role: 'Director',
+    bio: [
+      'Twenty years in QA delivery before Acmedian — Tech Mahindra, QA InfoTech, and Expedia, where he worked as a technical program manager and QA lead on the Air team.',
+      'B.Tech, 2004. Runs delivery and client relationships, and still reads the test strategy on engagements that matter.',
+    ],
+  },
+  {
+    name: 'Vishal Sethi',
+    role: 'Director',
+    bio: [
+      'Twenty years in QA delivery and process, including sixteen at QA InfoTech — latterly as Director of globalization test engineering, running 80+ engineers, 150+ linguists and 23 projects across six clients.',
+      'Head of the Software Engineering Process Group for eight years, owning CMMi and ISO certification and the audit regime behind them. MCA, Bundelkhand University, 2004.',
+    ],
+  },
+];
+
+const serviceCount = serviceGroups.reduce((n, g) => n + g.services.length, 0);
+const productCount = 2 + products.rest.length;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  mainEntity: {
+    '@type': 'Organization',
+    name: company.legal,
+    foundingDate: '2023-06-21',
+    email: company.email,
+    telephone: company.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: company.registered,
+      addressCountry: 'IN',
+    },
+  },
+};
 ---
-<Base title="About" description="About at Acmedian Technologies." canonical="/about">
-  <section class="hero">
-    <Field only={2} />
+<Base
+  title="About"
+  description="Acmedian Technologies — QA, software engineering, IT staffing and AI products, delivering since 2023 from Zirakpur, Noida and Hamirpur."
+  canonical="/about"
+  schema={schema}
+>
+  <section class="hero" style="padding-bottom:clamp(36px,5vw,64px)">
+    <Field />
     <div class="wrap">
       <p class="eye">About</p>
-      <h1 class="big split" style="font-size:clamp(38px,7vw,92px)">About</h1>
-      <p class="lede r">This page is next in the build.</p>
-      <div class="ctarow r"><a class="btn" href="/"><span>Back to home</span></a></div>
+      <h1 class="big split" style="font-size:clamp(38px,7vw,92px)">Engineers who got tired of the gap.</h1>
+      <p class="lede r">
+        The gap between what a test report says and whether the software actually works. Between a
+        product that ships fast and one a team can still maintain. Acmedian exists to close it, across
+        {serviceCount} services, {productCount} products of our own, and engineers placed inside client teams.
+      </p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="statrow">
+        {stats.map((s) => (
+          <div class="stat r">
+            <span class="num">{s.to}{s.suffix ?? ''}</span>
+            <span class="lab">{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">What we do</p>
+        <h2>Three lines, one delivery team</h2>
+        <p>
+          The same engineers, standards and review discipline run through all three. That is deliberate —
+          it is why a staffing engagement can turn into a project, and why a project can hand over cleanly
+          to people we placed.
+        </p>
+      </div>
+      <div class="cards">
+        <a class="c" href="/services" style="text-decoration:none;color:inherit;display:block">
+          <h3>Services</h3>
+          <p>Quality engineering, software development and transformation — {serviceCount} service lines, from accessibility audits to DevOps pipelines.</p>
+          <span class="go">All services →</span>
+        </a>
+        <a class="c" href="/staffing" style="text-decoration:none;color:inherit;display:block">
+          <h3>Staff augmentation</h3>
+          <p>Engineers on our payroll, dedicated to your team. Pre-screened before a CV reaches you, and ours to manage, not yours.</p>
+          <span class="go">How staffing works →</span>
+        </a>
+        <a class="c" href="/products" style="text-decoration:none;color:inherit;display:block">
+          <h3>Products</h3>
+          <p>{productCount} AI products built in-house — some deployed inside government departments, some running our own operations, some still in build. We say which is which.</p>
+          <span class="go">All products →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">How we got here</p>
+        <h2>Since 2023</h2>
+      </div>
+      <ol class="tl r">
+        {timeline.map((t) => (
+          <li>
+            <span class="when">{t.when}</span>
+            <div>
+              <h3>{t.what}</h3>
+              <p>{t.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">How we work</p>
+        <h2>AI writes the code. We make sure you still own it.</h2>
+        <p>
+          We build with AI deliberately, and the discipline around it is the product. Four rules hold on
+          every engagement.
+        </p>
+      </div>
+      <div class="cards">
+        {principles.map((p) => (
+          <div class="c r">
+            <h3>{p.h}</h3>
+            <p>{p.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Who runs it</p>
+        <h2>Founders</h2>
+      </div>
+      <div class="cards">
+        {founders.map((f) => (
+          <div class="c r">
+            <h3>{f.name}</h3>
+            <p class="role">{f.role}</p>
+            {f.bio.map((b) => <p>{b}</p>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Where we are</p>
+        <h2>Three offices</h2>
+        <p>
+          Registered in Punjab, delivering from Zirakpur, Noida and Hamirpur, and working with clients
+          across India, the Gulf, Europe and North America.
+        </p>
+      </div>
+      <div class="cards">
+        {company.offices.map((o) => (
+          <div class="c r"><h3 style="font-size:clamp(18px,1.7vw,22px)">{o}</h3></div>
+        ))}
+      </div>
+      <p class="r legalline">
+        {company.legal} · CIN {company.cin} · Registered office: {company.registered}
+      </p>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Want to put us to work?</h2>
+      <p class="r" style="margin-top:18px;max-width:56ch;font-size:clamp(16px,1.4vw,19px)">
+        Tell us what you are shipping, or what role you cannot fill. You will get a scope and a number,
+        not a brochure.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href="/contact"><span>Talk to us</span></a>
+        <a class="btn line" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .tl{list-style:none;margin:clamp(28px,4vw,46px) 0 0;padding:0;display:grid;
+    gap:clamp(18px,2.4vw,30px)}
+  .tl li{display:grid;grid-template-columns:minmax(110px,160px) 1fr;gap:clamp(16px,2.6vw,38px);
+    padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--glassline)}
+  .tl .when{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);
+    padding-top:5px}
+  .tl h3{font-size:clamp(19px,1.9vw,24px);font-weight:400}
+  .tl p{color:var(--slate);margin-top:9px;max-width:62ch;
+    font-size:clamp(15px,1.15vw,16.5px);line-height:1.65}
+  @media (max-width:640px){
+    .tl li{grid-template-columns:1fr;gap:8px}
+    .tl .when{padding-top:0}
+  }
+  .role{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);
+    margin-top:6px !important}
+  .legalline{margin-top:clamp(26px,3vw,36px);font-size:13.5px;color:var(--muted);max-width:none}
+</style>
