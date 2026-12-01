@@ -1,0 +1,8 @@
+---
+const { only } = Astro.props;
+---
+<div class="field">
+  {(!only || only === 1) && <div class="blob b1"></div>}
+  {(!only || only === 2) && <div class="blob b2"></div>}
+  {(!only || only === 3) && <div class="blob b3"></div>}
+</div>

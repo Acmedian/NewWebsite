@@ -1,0 +1,14 @@
+{
+  "title": "WCAG 2.2 AA accessibility audit",
+  "service": "accessibility-testing",
+  "blurb": "Manual audit with screen readers and keyboard-only navigation, findings mapped to the specific success criterion each one fails, with a developer-ready remediation list.",
+  "includes": [
+    "Up to 15 templates or screens",
+    "NVDA, JAWS and VoiceOver verification",
+    "Severity-ranked report with code-level fixes",
+    "One retest round after remediation"
+  ],
+  "turnaround": "2 weeks",
+  "url": "",
+  "order": 10
+}

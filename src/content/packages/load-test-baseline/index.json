@@ -1,0 +1,14 @@
+{
+  "title": "Load test and performance baseline",
+  "service": "performance-testing",
+  "blurb": "Realistic scenario modelling rather than one endpoint hammered — ending with the specific bottleneck, the evidence for it, and the order in which to fix things.",
+  "includes": [
+    "Scenario modelled on real traffic mix",
+    "Load, stress and soak runs",
+    "Bottleneck identification with evidence",
+    "Scripts you keep for future releases"
+  ],
+  "turnaround": "2 weeks",
+  "url": "",
+  "order": 80
+}

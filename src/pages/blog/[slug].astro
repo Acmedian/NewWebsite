@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import { posts } from '../../data/cms.js';
+import { allServices, company } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
+}
+
+const { post } = Astro.props;
+const service = allServices.find((s) => s.slug === post.service);
+
+/* related: same service first, then anything sharing a topic */
+const related = posts
+  .filter((p) => p.slug !== post.slug)
+  .map((p) => ({
+    p,
+    score:
+      (p.service && p.service === post.service ? 3 : 0) +
+      p.topics.filter((t) => post.topics.includes(t)).length,
+  }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((x) => x.p);
+
+const fmt = (d) =>
+  d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.summary,
+  datePublished: post.date,
+  author: { '@type': 'Organization', name: company.legalName ?? company.legal },
+  publisher: { '@type': 'Organization', name: company.legalName ?? company.legal },
+  mainEntityOfPage: `${company.site ?? 'https://www.acmedian.com'}/blog/${post.slug}`,
+};
+---
+<Base title={post.title} description={post.summary} canonical={`/blog/${post.slug}`} schema={schema}>
+  <section class="hero" style="padding-bottom:clamp(28px,4vw,50px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/blog">Writing</a> <span>/</span>
+        <span aria-current="page">{post.title}</span>
+      </nav>
+      <p class="eye" style="margin-top:22px">
+        <time datetime={post.date}>{fmt(post.date)}</time>
+        {post.topics.length > 0 && <> · {post.topics.join(' · ')}</>}
+      </p>
+      <h1 class="big split" style="font-size:clamp(32px,5.6vw,72px);max-width:22ch">{post.title}</h1>
+      <p class="lede r">{post.summary}</p>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:clamp(28px,4vw,52px)">
+    <div class="wrap">
+      <article class="prose r" set:html={post.html} />
+
+      {service && (
+        <p class="r svclink">
+          Related service: <a href={`/services/${service.slug}`}>{service.name}</a>
+        </p>
+      )}
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="light" style="background:var(--mist)">
+      <div class="wrap">
+        <p class="eye">Also worth reading</p>
+        <div class="cards" style="margin-top:22px">
+          {related.map((r) => (
+            <a class="c" href={`/blog/${r.slug}`} style="text-decoration:none;color:inherit;display:block">
+              <h3 style="font-size:clamp(18px,1.7vw,22px)">{r.title}</h3>
+              <p>{r.summary}</p>
+              <span class="go">Read →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Got a product this applies to?</h2>
+      <p class="r" style="margin-top:18px;max-width:56ch;font-size:clamp(16px,1.4vw,19px)">
+        Tell us what you are shipping and when. You will get a scope and a number, not a brochure.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .svclink{margin-top:clamp(34px,4vw,54px);padding-top:22px;border-top:1px solid var(--glassline);
+    font-size:16px;color:var(--slate);max-width:68ch}
+  .svclink a{color:var(--signal);font-weight:500}
+</style>

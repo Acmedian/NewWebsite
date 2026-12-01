@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import { staffingLinks, company, stats } from '../../data/site.js';
+---
+<Base title="Staff augmentation — engineers on your team" description="Pre-screened engineers from entry level to principal, on Acmedian's payroll, working dedicated to your team. 250+ placements since 2023." canonical="/staffing">
+  <section class="hero" style="padding-bottom:clamp(36px,5vw,64px)">
+    <Field />
+    <div class="wrap">
+      <p class="eye">Staff augmentation</p>
+      <h1 class="big split" style="font-size:clamp(38px,7vw,92px)">Engineers on your team.</h1>
+      <p class="lede r">They stay on our payroll and work dedicated to you. No hiring overhead, no notice-period risk, and someone accountable for the placement besides the candidate.</p>
+      <div class="cards">
+        {staffingLinks.map((l) => (
+          <a class="c r" href={l.href} style="text-decoration:none;color:inherit;display:block">
+            <h3>{l.name}</h3><p>{l.short}</p><span class="go">Open →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <p class="eye">Track record</p>
+      <div class="nums r">
+        {stats.map((s) => (<div><div class="num" data-to={s.to} data-suffix={s.suffix ?? ''}>0</div><div class="nl">{s.label}</div></div>))}
+      </div>
+    </div>
+  </section>
+
+  <Wave flip={true} />
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head"><p class="eye">How it works</p><h2>Four steps, no surprises.</h2></div>
+      <div class="steps">
+        <div class="step"><span class="no">01</span><div><h3>You describe the role</h3><p>Skills, seniority, duration, time-zone overlap and the rate band you are working to.</p></div></div>
+        <div class="step"><span class="no">02</span><div><h3>We pre-screen</h3><p>Every candidate is assessed by a practitioner before a CV reaches you. You see a shortlist, not a pile.</p></div></div>
+        <div class="step"><span class="no">03</span><div><h3>You interview</h3><p>Your process, your bar. We replace anyone who does not clear it.</p></div></div>
+        <div class="step"><span class="no">04</span><div><h3>They join your team</h3><p>On our payroll, in your stand-ups, with us handling contracts, compliance and continuity.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow" style="left:-20vmax;right:auto"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Have a role you can't fill?</h2>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .steps{margin-top:clamp(26px,3vw,42px);border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:clamp(14px,2vw,24px);align-items:baseline;
+    padding:clamp(20px,2.4vw,28px) 0;border-bottom:1px solid var(--line)}
+  .step .no{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--signal);font-weight:600}
+  .step h3{font-size:clamp(19px,2.1vw,26px);font-weight:400}
+  .step p{font-size:clamp(14.5px,1.15vw,16px);color:var(--slate);margin-top:7px;max-width:64ch}
+</style>

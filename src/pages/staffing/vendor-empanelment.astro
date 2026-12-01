@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Form from '../../components/Form.astro';
+import { company } from '../../data/site.js';
+import { endpoints } from '../../data/cms.js';
+---
+<Base title="Vendor empanelment" description="Sourcing partners: register with Acmedian to receive client requirements. Standard terms include 60-day notice and non-circumvention." canonical="/staffing/vendor-empanelment">
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,52px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/staffing">Staffing</a> <span>/</span> <span aria-current="page">Vendor empanelment</span></nav>
+      <p class="eye" style="margin-top:22px">For sourcing partners</p>
+      <h1 class="big split" style="font-size:clamp(36px,6.4vw,84px)">Work with us on requirements.</h1>
+      <p class="lede r">We share live client requirements with empanelled partners. Register below and we will send our standard vendor agreement — read it before you invest time, because the terms are not negotiable on the first engagement.</p>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:clamp(30px,4vw,52px)">
+    <div class="wrap">
+      <div class="terms r">
+        <p class="eye">Before you register</p>
+        <ul>
+          <li>Payment terms run from the client's payment cycle, not from submission</li>
+          <li>60-day notice applies to either side</li>
+          <li>Non-circumvention applies to clients and candidates introduced through us</li>
+          <li>Candidate ownership is decided by first submission, logged on our side</li>
+        </ul>
+      </div>
+
+      <Form id="vendorForm" endpoint={endpoints.vendor} email={company.email} fallbackSubject="Vendor empanelment">
+        <fieldset>
+          <legend>Company</legend>
+          <div class="rowf">
+            <label><span class="lb">Registered name *</span><input name="Company" type="text" required /></label>
+            <label><span class="lb">Website</span><input name="Website" type="text" placeholder="https://" /></label>
+          </div>
+          <div class="rowf">
+            <label><span class="lb">GSTIN *</span><input name="GSTIN" type="text" required /></label>
+            <label><span class="lb">PAN *</span><input name="PAN" type="text" required /></label>
+          </div>
+          <div class="rowf">
+            <label><span class="lb">Year established</span><input name="Established" type="text" /></label>
+            <label><span class="lb">Cities you recruit from *</span><input name="Cities" type="text" required /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Capability</legend>
+          <div class="rowf">
+            <label><span class="lb">Recruiters on team *</span>
+              <select name="Recruiters" required>
+                <option value="">Choose one</option><option>1–3</option><option>4–10</option>
+                <option>11–25</option><option>25+</option>
+              </select>
+            </label>
+            <label><span class="lb">Typical turnaround *</span>
+              <select name="Turnaround" required>
+                <option value="">Choose one</option><option>Under 48 hours</option>
+                <option>2–5 days</option><option>Over a week</option>
+              </select>
+            </label>
+          </div>
+          <label><span class="lb">Technology areas you cover *</span>
+            <input name="Tech areas" type="text" required placeholder="QA automation, Java, .NET, SAP, data…" />
+          </label>
+          <label><span class="lb">Clients you currently supply to</span>
+            <textarea name="Current clients" rows="3" placeholder="Names or sectors — whatever you are free to share"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contact</legend>
+          <div class="rowf">
+            <label><span class="lb">Contact name *</span><input name="Contact name" type="text" required /></label>
+            <label><span class="lb">Designation</span><input name="Designation" type="text" /></label>
+          </div>
+          <div class="rowf">
+            <label><span class="lb">Email *</span><input name="Email" type="email" required /></label>
+            <label><span class="lb">Phone *</span><input name="Phone" type="tel" required /></label>
+          </div>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px">
+            <input type="checkbox" name="Terms read" required style="width:auto;min-height:auto;margin-top:4px" />
+            <span class="hint" style="margin:0">I have read the terms above and understand the vendor agreement will follow.</span>
+          </label>
+        </fieldset>
+      </Form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs{font-size:13.5px;color:var(--muted)}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs span{margin:0 6px}
+  .terms{background:var(--mist);border-radius:var(--radius);padding:clamp(20px,2.4vw,28px);max-width:760px}
+  .terms ul{margin:14px 0 0;padding-left:20px;color:var(--slate);line-height:1.9;font-size:15.5px}
+</style>

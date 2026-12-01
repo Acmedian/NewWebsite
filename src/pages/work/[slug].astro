@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import CaseDiagram from '../../components/CaseDiagram.astro';
+import { cases, nameOf, quarterOf, yearOf } from '../../data/work.js';
+import { company } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+const others = cases.filter((x) => x.slug !== c.slug).slice(0, 3);
+---
+<Base title={c.title} description={`${nameOf(c)} — ${c.lede}`} canonical={`/work/${c.slug}`}>
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,56px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/work">Work</a> <span>/</span>
+        <span aria-current="page">{c.title}</span>
+      </nav>
+      <p class="eye" style="margin-top:22px">{nameOf(c)} · {quarterOf(c.date)} {yearOf(c.date)}</p>
+      <h1 class="big split" style="font-size:clamp(34px,6vw,76px)">{c.title}</h1>
+      <p class="lede r">{c.lede}</p>
+      <div class="figs r">
+        {c.figures.map(([n, l]) => (<div><span class="n">{n}</span><span class="l">{l}</span></div>))}
+      </div>
+      <div class="coverwrap r"><CaseDiagram kind={c.cover} /></div>
+      <dl class="facts r">
+        {c.facts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="light">
+    <div class="wrap">
+      <article class="prose r">
+        {c.table && (
+          <div class="tablewrap">
+            <table>
+              <thead><tr>{c.table.head.map((h) => (<th>{h}</th>))}</tr></thead>
+              <tbody>{c.table.rows.map((r) => (<tr>{r.map((cell) => (<td>{cell}</td>))}</tr>))}</tbody>
+            </table>
+          </div>
+        )}
+        {c.sections.map((s) => (<><h2>{s.h}</h2>{s.p.map((p) => (<p>{p}</p>))}</>))}
+        <h2>Relevant if</h2>
+        <ul>{c.relevant.map((r) => (<li>{r}</li>))}</ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <p class="eye">More work</p>
+      <div class="cards" style="margin-top:22px">
+        {others.map((o) => (
+          <a class="c" href={`/work/${o.slug}`} style="text-decoration:none;color:inherit;display:block">
+            <h3>{o.title}</h3><p>{nameOf(o)}</p><span class="go">Read →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Tell us about yours.</h2>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs{font-size:13.5px;color:var(--muted)}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--signal)}
+  .crumbs span{margin:0 6px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+    gap:0 clamp(20px,3vw,40px);margin:clamp(28px,4vw,44px) 0 0}
+  .facts div{padding:14px 0;border-top:1px solid var(--line)}
+  .facts dt{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .facts dd{margin:7px 0 0;font-size:clamp(14.5px,1.2vw,16.5px)}
+  .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));
+    gap:clamp(16px,2vw,28px);margin-top:clamp(26px,3vw,38px)}
+  .figs .n{display:block;font-family:Poppins,sans-serif;font-weight:200;font-size:clamp(34px,5vw,58px);
+    color:#000;line-height:1;letter-spacing:-.02em}
+  .figs .l{display:block;font-size:13px;color:var(--muted);margin-top:8px}
+  .coverwrap{margin-top:clamp(26px,3vw,38px);max-width:760px}
+  .tablewrap{overflow-x:auto;margin:clamp(24px,3vw,36px) 0}
+  table{border-collapse:collapse;width:100%;font-size:clamp(14px,1.1vw,15.5px);min-width:520px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;background:var(--mist);font-size:13px;letter-spacing:.04em}
+</style>

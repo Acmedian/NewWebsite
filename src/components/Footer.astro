@@ -1,0 +1,44 @@
+---
+import { company, serviceGroups, staffingLinks } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <img src="/logo.png" alt="Acmedian Technologies" width="180" height="48" />
+        <p style="font-size:13.5px">QA, software engineering, IT staffing and AI products. Delivering since {company.founded}.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          {serviceGroups.map((g) => (<li><a href="/services">{g.title}</a></li>))}
+          <li><a href="/services">All services</a></li>
+          <li><a href="/packages">Fixed-scope packages</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Staffing</h4>
+        <ul>
+          <li><a href="/staffing">How it works</a></li>
+          {staffingLinks.map((l) => (<li><a href={l.href}>{l.name}</a></li>))}
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/work">Work</a></li>
+          <li><a href="/blog">Writing</a></li>
+          <li><a href="/products">Products</a></li>
+          <li><a href="/government">Government</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      © {year} {company.legal} · Registered office: {company.registered} · CIN {company.cin}
+    </div>
+  </div>
+</footer>

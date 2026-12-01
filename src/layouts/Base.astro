@@ -1,0 +1,211 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Assistant from '../components/Assistant.astro';
+import { company } from '../data/site.js';
+import { settings } from '../data/cms.js';
+
+const {
+  title,
+  description,
+  canonical = Astro.url.pathname,
+  schema,
+} = Astro.props;
+
+const fullTitle = title.includes('Acmedian') ? title : `${title} | Acmedian Technologies`;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.legal,
+  alternateName: company.name,
+  url: 'https://www.acmedian.com',
+  logo: 'https://www.acmedian.com/logo.png',
+  email: company.email,
+  telephone: company.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Shop No. 25, Upper G.F., City Plaza, Peer Muchalla, Dhakoli',
+    addressLocality: 'Derabassi, Mohali',
+    addressRegion: 'Punjab',
+    postalCode: '160104',
+    addressCountry: 'IN',
+  },
+  foundingDate: '2023-06-21',
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(canonical, 'https://www.acmedian.com')} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={new URL(canonical, 'https://www.acmedian.com')} />
+  <meta property="og:image" content="https://www.acmedian.com/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/mountain.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&family=Inter:wght@400;500;600&display=swap"
+  />
+  <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="sun" aria-hidden="true"></div>
+  {settings.announcement?.show && settings.announcement.text && (
+    <div class="annbar">
+      {settings.announcement.href ? (
+        <a href={settings.announcement.href}>{settings.announcement.text}</a>
+      ) : (
+        <span>{settings.announcement.text}</span>
+      )}
+    </div>
+  )}
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <Assistant />
+
+  <script>
+    // reveal on scroll
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px' }
+    );
+    document.querySelectorAll('.r').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 80}ms`;
+      io.observe(el);
+    });
+
+    // headline rises word by word
+    document.querySelectorAll('h1.split').forEach((h) => {
+      h.innerHTML = h.textContent.trim().split(' ')
+        .map((w, i) => `<span class="w" style="animation-delay:${i * 70 + 140}ms">${w}</span>`).join(' ');
+    });
+
+    // counters
+    const cio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target, to = parseInt(el.dataset.to, 10), sfx = el.dataset.suffix || '';
+      let t0 = null; const dur = 1200;
+      const step = (ts) => {
+        if (!t0) t0 = ts;
+        const p = Math.min((ts - t0) / dur, 1);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + (p === 1 ? sfx : '');
+        if (p < 1) requestAnimationFrame(step); else el.textContent = to + sfx;
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.45 });
+    document.querySelectorAll('.num').forEach((n) => cio.observe(n));
+
+    // light follows the pointer across glass cards
+    document.querySelectorAll('.c,.fc').forEach((c) => {
+      c.addEventListener('pointermove', (ev) => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+        c.style.setProperty('--my', `${ev.clientY - r.top}px`);
+      });
+    });
+
+    // the sun that trails the cursor
+    (() => {
+      if (!window.matchMedia('(hover:hover)').matches ||
+          window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const sun = document.getElementById('sun');
+      let tx = 0, ty = 0, x = 0, y = 0, on = false;
+      document.addEventListener('pointermove', (e) => {
+        tx = e.clientX; ty = e.clientY;
+        if (!on) { on = true; x = tx; y = ty; sun.classList.add('on'); }
+      });
+      document.addEventListener('pointerleave', () => { sun.classList.remove('on'); on = false; });
+      document.querySelectorAll('a,button,.c,.fc,.row,summary').forEach((el) => {
+        el.addEventListener('pointerenter', () => sun.classList.add('big'));
+        el.addEventListener('pointerleave', () => sun.classList.remove('big'));
+      });
+      (function loop() {
+        x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+        sun.style.transform = `translate3d(${x - 11}px,${y - 11}px,0)`;
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    // scroll progress
+    (() => {
+      const bar = document.getElementById('progress');
+      if (!bar) return;
+      let ticking = false;
+      const set = () => {
+        const h = document.documentElement;
+        const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+        bar.style.width = `${p * 100}%`;
+        ticking = false;
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+      set();
+    })();
+
+    // the agent panel types itself out when it arrives
+    document.querySelectorAll('.agent').forEach((el) => {
+      const o = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); }
+      }), { threshold: 0.3 });
+      o.observe(el);
+    });
+
+    // buttons lean toward the cursor
+    (() => {
+      if (!window.matchMedia('(hover:hover)').matches ||
+          window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      document.querySelectorAll('.btn').forEach((b) => {
+        b.addEventListener('pointermove', (e) => {
+          const r = b.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          b.style.transform = `translate(${dx * 7}px, ${dy * 5 - 2}px)`;
+        });
+        b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+      });
+    })();
+
+    // the mist leans away from the cursor, very slightly
+    (() => {
+      if (!window.matchMedia('(hover:hover)').matches ||
+          window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+      const fields = [...document.querySelectorAll('.field')];
+      if (!fields.length) return;
+      let tx = 0, ty = 0, cx = 0, cy = 0;
+      addEventListener('pointermove', (e) => {
+        tx = (e.clientX / innerWidth - 0.5) * -46;
+        ty = (e.clientY / innerHeight - 0.5) * -36;
+      }, { passive: true });
+      (function loop() {
+        cx += (tx - cx) * 0.045; cy += (ty - cy) * 0.045;
+        fields.forEach((f, i) => {
+          const k = 0.6 + i * 0.3;
+          f.style.setProperty('--px', `${cx * k}px`);
+          f.style.setProperty('--py', `${cy * k}px`);
+        });
+        requestAnimationFrame(loop);
+      })();
+    })();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .annbar{background:#05606A;color:#fff;text-align:center;
+    padding:9px clamp(16px,4vw,28px);font-size:14px;line-height:1.45;position:relative;z-index:60}
+  .annbar a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+</style>

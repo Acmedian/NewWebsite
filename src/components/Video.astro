@@ -1,0 +1,67 @@
+---
+/* YouTube facade: a styled card that loads nothing from YouTube until clicked.
+   If the YouTube thumbnail cannot load (blocked network, preview sandbox),
+   the card falls back to a brand panel and still plays, with a direct
+   youtube.com link as a last resort. */
+const { id, title, caption } = Astro.props;
+---
+<figure class="vid r">
+  <div class="shell" data-id={id}>
+    <img class="thumb" src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" aria-hidden="true" loading="lazy" width="480" height="360" />
+    <span class="veil" aria-hidden="true"></span>
+    <button class="hit" type="button" aria-label={`Play: ${title}`}>
+      <span class="play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </span>
+      <span class="t">{title}</span>
+    </button>
+  </div>
+  <figcaption>
+    {caption} <a href={`https://youtu.be/${id}`} target="_blank" rel="noopener">Open on YouTube →</a>
+  </figcaption>
+</figure>
+
+<style>
+  .vid{margin:0}
+  .shell{position:relative;border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);
+    overflow:hidden;aspect-ratio:16/9;
+    background:linear-gradient(140deg,#123034 0%,#0B1718 60%),#0B1718;
+    transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .4s}
+  .shell:hover{transform:translateY(-6px);border-color:rgba(117,215,242,.5)}
+  .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .4s}
+  .shell:hover .thumb{opacity:.76}
+  .thumb[data-failed]{display:none}
+  .veil{position:absolute;inset:0;
+    background:radial-gradient(70% 60% at 70% 20%,rgba(117,215,242,.16),transparent 70%)}
+  .hit{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0}
+  .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:#0B1718;background:rgba(255,255,255,.94);
+    box-shadow:0 12px 36px -12px rgba(0,0,0,.7);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  .hit:hover .play{transform:scale(1.08)}
+  .t{position:relative;width:100%;padding:16px 18px;text-align:left;color:#fff;
+    font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(15px,1.4vw,18px);line-height:1.3;
+    background:linear-gradient(to top,rgba(11,23,24,.94),rgba(11,23,24,0))}
+  figcaption{margin-top:12px;font-size:13.5px;color:#9FBFC4}
+  figcaption a{color:#9BDCE4;text-decoration:none}
+  figcaption a:hover{text-decoration:underline}
+  .vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);display:block}
+</style>
+
+<script>
+  document.querySelectorAll('.vid .shell').forEach((shell) => {
+    const img = shell.querySelector('.thumb');
+    if (img) img.addEventListener('error', () => img.setAttribute('data-failed', ''));
+
+    shell.querySelector('.hit')?.addEventListener('click', () => {
+      const id = shell.dataset.id;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = shell.querySelector('.t')?.textContent ?? 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      f.addEventListener('error', () => window.open(`https://youtu.be/${id}`, '_blank'));
+      shell.replaceWith(f);
+    });
+  });
+</script>

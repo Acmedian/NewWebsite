@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import { company } from '../data/site.js';
+---
+<Base title="Contact" description="Talk to Acmedian Technologies about QA, software engineering, staffing or a product walkthrough." canonical="/contact">
+  <section class="hero">
+    <Field />
+    <div class="wrap">
+      <p class="eye">Contact</p>
+      <h1 class="big split" style="font-size:clamp(38px,7vw,92px)">Talk to us.</h1>
+      <p class="lede r">A scope, a role you can't fill, or a product you'd like to see working.</p>
+      <div class="cards">
+        <div class="c r"><h3>Email</h3><p><a href={`mailto:${company.email}`}>{company.email}</a></p></div>
+        <div class="c r"><h3>Phone</h3><p><a href={`tel:${company.phoneHref}`}>{company.phone}</a></p></div>
+        <div class="c r"><h3>Office</h3><p>{company.office}</p></div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import AgentDemo from '../../components/AgentDemo.astro';
+import VedaDemo from '../../components/VedaDemo.astro';
+import Video from '../../components/Video.astro';
+import { products, company } from '../../data/site.js';
+import { productContent } from '../../data/product-content.js';
+
+export function getStaticPaths() {
+  const all = [...products.flagship, ...products.rest];
+  return all.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+
+const { product } = Astro.props;
+const c = productContent[product.slug];
+const md = (t) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+---
+<Base
+  title={`${product.name} — ${c?.tag ?? 'Acmedian product'}`}
+  description={c?.lede ?? product.short}
+  canonical={`/products/${product.slug}`}
+>
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,56px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/products">Products</a> <span>/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
+      <p class="eye" style="margin-top:22px">{c?.tag ?? product.status}</p>
+      <h1 class="big split" style="font-size:clamp(44px,8vw,110px)">{c?.h1 ?? product.name}</h1>
+      <p class="lede r">{c?.lede ?? product.short}</p>
+      <div class="ctarow r">
+        <a class="btn" href="/contact"><span>Request a walkthrough</span></a>
+      </div>
+    </div>
+  </section>
+
+  {c ? (
+    <section class="light">
+      <div class="wrap">
+        <article class="prose r">
+          {c.intro.map((p) => <p>{p}</p>)}
+          {c.sections.map((s) => (
+            <>
+              <h2>{s.h2}</h2>
+              {s.body?.map((p) => <p>{p}</p>)}
+              {s.list && <ul>{s.list.map((li) => <li set:html={md(li)} />)}</ul>}
+            </>
+          ))}
+        </article>
+      </div>
+    </section>
+  ) : (
+    <section class="light">
+      <div class="wrap">
+        <article class="prose r">
+          <p>{product.short}.</p>
+          <p class="draft">Status: {product.status}. A full page for {product.name} is still being written.</p>
+        </article>
+      </div>
+    </section>
+  )}
+
+  {product.slug === 'veda' && (
+    <>
+      <Wave />
+      <section class="dark">
+        <div class="glow"></div>
+        <div class="wrap">
+          <p class="eye">A session</p>
+          <h2 class="r" style="margin-top:12px;max-width:22ch">Brief in, course out.</h2>
+          <p class="r" style="margin-top:16px;max-width:52ch;color:#CBDFE2">
+            One brief, typed the way a stakeholder would say it. Veda reads it, drafts the objectives,
+            builds the structure and produces the package.
+          </p>
+          <div style="margin-top:clamp(28px,4vw,44px);max-width:820px"><VedaDemo /></div>
+        </div>
+      </section>
+      <Wave flip={true} />
+    </>
+  )}
+
+  {product.slug === 'qura' && (
+    <>
+      <Wave />
+      <section class="dark">
+        <div class="glow"></div>
+        <div class="wrap">
+          <p class="eye">A run</p>
+          <h2 class="r" style="margin-top:12px;max-width:20ch">What it looks like.</h2>
+          <div style="margin-top:clamp(28px,4vw,44px);max-width:760px"><AgentDemo /></div>
+
+          <p class="eye" style="margin-top:clamp(48px,6vw,80px)">Recorded runs</p>
+          <h3 style="color:#fff;font-weight:300;font-size:clamp(22px,2.6vw,32px);margin-top:10px;max-width:24ch">
+            The same thing, on video.
+          </h3>
+          <div class="vids">
+            <Video id="5ulE8yXfdD8" title="Automated website testing, without writing a test script" caption="QURA pointed at a live site: it explores, writes the cases and runs them." />
+            <Video id="uwHwwVLopTI" title="Agentic QA for eLearning content" caption="A Storyline course taken through QURA end to end." />
+          </div>
+        </div>
+      </section>
+      <Wave flip={true} />
+    </>
+  )}
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <p class="eye">More</p>
+      <div class="cards" style="margin-top:22px">
+        {[...products.flagship, ...products.rest]
+          .filter((p) => p.slug !== product.slug)
+          .slice(0, 3)
+          .map((p) => (
+            <a class="c" href={`/products/${p.slug}`} style="text-decoration:none;color:inherit;display:block">
+              <h3>{p.name}</h3>
+              <p>{p.short}</p>
+              <span class="go">Read more →</span>
+            </a>
+          ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow" style="right:-22vmax"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">See it against your own work.</h2>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs{font-size:13.5px;color:var(--muted)}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--signal)}
+  .crumbs span{margin:0 6px}
+  .vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+    gap:clamp(16px,2vw,24px);margin-top:clamp(24px,3vw,36px)}
+  .draft{margin-top:24px;padding:16px 20px;background:var(--mist);border-radius:12px;font-size:15px;color:var(--slate)}
+</style>

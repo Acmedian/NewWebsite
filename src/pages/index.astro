@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import Wave from '../components/Wave.astro';
+import AgentDemo from '../components/AgentDemo.astro';
+import VedaDemo from '../components/VedaDemo.astro';
+import { stats, serviceGroups, products, staffingLinks, company } from '../data/site.js';
+import CaseDiagram from '../components/CaseDiagram.astro';
+import Clients from '../components/Clients.astro';
+import { cases, nameOf, quarterOf, yearOf } from '../data/work.js';
+---
+<Base
+  title="Acmedian Technologies — AI-first engineering, products and staffing"
+  description="Acmedian is an AI-first engineering company: we build our own products including Veda and QURA, deliver software and quality engineering for clients in India and internationally, and place engineers directly into client teams."
+>
+  <section class="hero">
+    <Field />
+    <div class="wrap">
+      <p class="eye">AI-first engineering, since 2023</p>
+      <h1 class="big split">AI writes the code. We make sure you still own it.</h1>
+      <p class="lede r">
+        We build with AI deliberately — module by module, reviewed as it goes, so our engineers
+        understand every part of what ships. If the AI disappeared tomorrow, your software would
+        carry on. That is the difference between fast and disposable.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href="/services"><span>See what we do</span></a>
+        <a class="btn ghost" href="/contact"><span>Talk to us</span></a>
+      </div>
+
+      <div class="cards">
+        <div class="c r">
+          <h3>Services</h3>
+          <p>We take the scope and own it, requirements through to production release.</p>
+          <a class="go" href="/services">All services →</a>
+        </div>
+        <div class="c r">
+          <h3>Staff augmentation</h3>
+          <p>Engineers who join your team and stay on our payroll.</p>
+          <a class="go" href="/staffing">How it works →</a>
+        </div>
+        <div class="c r">
+          <h3>Products</h3>
+          <p>Eleven products built AI-first, from course QA to document intelligence.</p>
+          <a class="go" href="/products">The portfolio →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <p class="eye">Since {company.founded}</p>
+      <h2 class="r" style="margin-top:12px;max-width:16ch">Delivery, measured.</h2>
+      <div class="nums r">
+        {stats.map((s) => (
+          <div>
+            <div class="num" data-to={s.to} data-suffix={s.suffix ?? ''}>0</div>
+            <div class="nl">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave flip={true} />
+
+  <section class="light">
+    <div class="wrap">
+      <Clients />
+    </div>
+  </section>
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="headrow">
+        <div class="head">
+          <p class="eye">Services</p>
+          <h2>Seventeen service lines, one standard.</h2>
+          <p>Most clients start with one and end up using two. The delivery team and the standards are the same across all of them.</p>
+        </div>
+        <div class="aside r">
+          <span class="k">What sits where</span>
+          <ul>
+            {serviceGroups.map((g) => (
+              <li><span>{g.title}</span><span>{String(g.services.length).padStart(2, '0')}</span></li>
+            ))}
+          </ul>
+          <p>Quality engineering is the deepest of the three, and the reason most clients find us.</p>
+        </div>
+      </div>
+      <div class="rows">
+        {serviceGroups.map((g, i) => (
+          <a class="row" href="/services">
+            <span class="no">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{g.title}</h3>
+              <p>{g.services.map((s) => s.name).join(', ')}.</p>
+            </div>
+            <span class="ar">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="track">
+      <span>Automation <i>·</i> Accessibility <i>·</i> Performance <i>·</i> Localisation <i>·</i> OTT <i>·</i> ETL <i>·</i> Security <i>·</i> Mobile <i>·</i> DevOps <i>·</i> Jira <i>·</i> Business analysis <i>·</i></span>
+      <span>Automation <i>·</i> Accessibility <i>·</i> Performance <i>·</i> Localisation <i>·</i> OTT <i>·</i> ETL <i>·</i> Security <i>·</i> Mobile <i>·</i> DevOps <i>·</i> Jira <i>·</i> Business analysis <i>·</i></span>
+    </div>
+  </div>
+
+  <Wave d="M0,72 C260,16 440,108 720,64 C1000,20 1220,104 1440,48 L1440,120 L0,120 Z" />
+
+  <section class="dark">
+    <div class="glow" style="left:-20vmax;right:auto;top:auto;bottom:-26vmax"></div>
+    <div class="wrap">
+      <p class="eye">Products</p>
+      <h2 class="r" style="margin-top:12px;max-width:18ch">Built in-house, AI-first.</h2>
+      <div class="flag">
+        {products.flagship.map((p) => (
+          <a class="fc r" href={`/products/${p.slug}`}>
+            <div class="tag">{p.tag}</div>
+            <h3>{p.name}</h3>
+            <p>{p.short}</p>
+          </a>
+        ))}
+      </div>
+      <p class="eye" style="color:#9BDCE4;margin-top:clamp(40px,5vw,64px)">What that looks like</p>
+      <p style="margin-top:12px;color:#CBDFE2;font-size:clamp(15.5px,1.3vw,17.5px);max-width:56ch">
+        Not a mockup. One builds a course from a brief, the other tests a build it had no hand in writing.
+      </p>
+      <div class="demos">
+        <div>
+          <p class="demolabel">Veda · a brief becomes a course</p>
+          <VedaDemo />
+        </div>
+        <div>
+          <p class="demolabel">QURA · a build gets tested</p>
+          <AgentDemo />
+        </div>
+      </div>
+      <p class="r" style="margin-top:28px">
+        <a href="/products" style="color:#9BDCE4">See all eleven products →</a>
+      </p>
+    </div>
+  </section>
+
+  <Wave d="M0,48 C220,104 480,12 720,56 C960,100 1210,20 1440,68 L1440,0 L0,0 Z" />
+
+  <section class="light">
+    <div class="wrap">
+      <div class="headrow">
+        <div class="head">
+          <p class="eye">Work</p>
+          <h2>Engagements worth reading.</h2>
+          <p>Each one written to answer a different question, so you can read only the one that matches your situation.</p>
+        </div>
+        <div class="aside r">
+          <span class="k">What you will find</span>
+          <ul>
+            <li><span>The scope we owned</span></li>
+            <li><span>What we would do differently</span></li>
+            <li><span>Whether it is relevant to you</span></li>
+          </ul>
+          <p>Client names are withheld where the work reached its end client through a partner contract.</p>
+        </div>
+      </div>
+      <div class="workgrid">
+        {[...cases].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map((c) => (
+          <a class="wcard" href={`/work/${c.slug}`}>
+            <CaseDiagram kind={c.cover} />
+            <span class="q">{quarterOf(c.date)} {yearOf(c.date)}</span>
+            <h3>{c.title}</h3>
+            <p>{nameOf(c)}</p>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:26px"><a href="/work">All case studies →</a></p>
+    </div>
+  </section>
+
+  <section class="hero" style="padding-top:clamp(40px,6vw,80px)">
+    <Field only={2} />
+    <div class="wrap">
+      <div class="headrow">
+        <div class="head">
+          <p class="eye">Staff augmentation</p>
+          <h2 style="font-size:clamp(30px,5vw,62px);margin-top:12px;font-weight:200">Engineers on your team, on our payroll.</h2>
+          <p style="color:var(--slate);margin-top:18px;font-size:clamp(16px,1.4vw,19px)">
+            No hiring overhead, no notice-period risk, and someone accountable besides the candidate.
+          </p>
+        </div>
+        <div class="aside r">
+          <span class="k">How it works</span>
+          <ul>
+            <li><span>Roles covered</span><span>QA · Dev · BA · PM</span></li>
+            <li><span>Seniority</span><span>Entry to principal</span></li>
+            <li><span>Screening</span><span>Every candidate</span></li>
+            <li><span>Payroll</span><span>Ours</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cards">
+        {staffingLinks.map((l) => (
+          <div class="c r">
+            <h3>{l.name}</h3>
+            <p>{l.short}</p>
+            <a class="go" href={l.href}>Open →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave d="M0,60 C240,112 470,10 720,48 C970,86 1210,110 1440,52 L1440,120 L0,120 Z" />
+
+  <section class="dark">
+    <div class="glow" style="right:-22vmax;top:-18vmax"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:17ch">Tell us what you're trying to ship.</h2>
+      <p class="r" style="margin-top:18px;max-width:56ch;font-size:clamp(16px,1.4vw,19px)">
+        A scope, a role you can't fill, or a product you'd like to see working — you'll get an answer
+        from someone who has run delivery.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .workgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap:clamp(16px,2vw,24px);margin-top:clamp(26px,3vw,40px)}
+  .wcard{display:block;text-decoration:none;color:inherit;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+  .wcard:hover{transform:translateY(-8px)}
+  .wcard .q{display:block;margin-top:16px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--signal);font-weight:600}
+  .wcard h3{font-size:clamp(19px,1.9vw,23px);font-weight:400;margin-top:8px}
+  .wcard p{font-size:14px;color:var(--muted);margin-top:6px}
+  .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
+    gap:clamp(16px,2vw,28px);align-items:start;margin-top:clamp(24px,3vw,36px)}
+  .demolabel{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#8FB0B4;
+    font-weight:600;margin-bottom:12px}
+  .flag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+    gap:clamp(12px,1.4vw,18px);margin-top:clamp(28px,4vw,44px)}
+  .fc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:var(--radius);padding:clamp(24px,2.8vw,34px);text-decoration:none;display:block;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden;
+    transition:transform .45s cubic-bezier(.2,.7,.3,1),border-color .45s,background .45s}
+  .fc:hover{transform:translateY(-8px);border-color:rgba(117,215,242,.45);background:rgba(255,255,255,.10)}
+  .fc .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9BDCE4}
+  .fc h3{color:#fff;font-size:clamp(26px,3.4vw,40px);font-weight:300;margin-top:12px}
+  .fc p{color:#CBDFE2;font-size:clamp(14.5px,1.15vw,16.5px);margin-top:14px}
+  .fc::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(117,215,242,.14),transparent 62%)}
+  .fc:hover::after{opacity:1}
+</style>

@@ -1,0 +1,42 @@
+---
+/* Abstract cover art per case study — drawn, not photographed, so nothing
+   here pretends to be a screenshot of client work. Swap for real imagery
+   once cleared. */
+const { kind = 'insurance', alt = '' } = Astro.props;
+const palettes = {
+  insurance:   ['#123034', '#1E6B74', '#75D7F2'],
+  fintech:     ['#0E2A2E', '#2B8E99', '#9BE4F6'],
+  accessibility:['#15312F', '#3F8F86', '#BDEFFB'],
+  health:      ['#102B33', '#257481', '#8ADCF0'],
+};
+const [a, b, c] = palettes[kind] ?? palettes.insurance;
+---
+<svg class="cover" viewBox="0 0 480 270" role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">
+  <rect width="480" height="270" fill={a} />
+  <circle cx="372" cy="56" r="92" fill={b} opacity=".55" />
+  <circle cx="96" cy="222" r="118" fill={b} opacity=".35" />
+  {kind === 'insurance' && (<>
+    <path d="M60 196 L140 104 L220 158 L300 72 L420 182" fill="none" stroke={c} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9" />
+    <circle cx="300" cy="72" r="7" fill={c} />
+  </>)}
+  {kind === 'fintech' && (<>
+    <rect x="74" y="96" width="132" height="86" rx="12" fill="none" stroke={c} stroke-width="3" opacity=".9" />
+    <rect x="222" y="78" width="70" height="122" rx="12" fill="none" stroke={c} stroke-width="3" opacity=".9" />
+    <rect x="308" y="110" width="56" height="90" rx="10" fill="none" stroke={c} stroke-width="3" opacity=".9" />
+  </>)}
+  {kind === 'accessibility' && (<>
+    <circle cx="200" cy="135" r="38" fill="none" stroke={c} stroke-width="3" opacity=".9" />
+    <path d="M254 97 A52 52 0 0 1 254 173" fill="none" stroke={c} stroke-width="3" stroke-linecap="round" opacity=".75" />
+    <path d="M276 76 A78 78 0 0 1 276 194" fill="none" stroke={c} stroke-width="3" stroke-linecap="round" opacity=".5" />
+    <path d="M298 56 A104 104 0 0 1 298 214" fill="none" stroke={c} stroke-width="3" stroke-linecap="round" opacity=".3" />
+  </>)}
+  {kind === 'health' && (<>
+    <path d="M58 150 H140 L160 112 L188 190 L212 150 H300" fill="none" stroke={c} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".9" />
+    <rect x="330" y="96" width="78" height="112" rx="14" fill="none" stroke={c} stroke-width="3" opacity=".8" />
+  </>)}
+</svg>
+
+<style>
+  .cover{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);
+    border:1px solid var(--line)}
+</style>

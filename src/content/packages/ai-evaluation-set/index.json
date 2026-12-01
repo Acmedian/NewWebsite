@@ -1,0 +1,14 @@
+{
+  "title": "AI evaluation set and baseline",
+  "service": "ai-testing",
+  "blurb": "An evaluation set built from the questions your users actually ask, scored against criteria agreed with you, so you have a pass rate to test future versions against.",
+  "includes": [
+    "Evaluation set of 100+ real cases",
+    "Scoring rubric agreed with your team",
+    "Baseline run with failure analysis",
+    "Harness you keep and rerun"
+  ],
+  "turnaround": "2–3 weeks",
+  "url": "",
+  "order": 30
+}

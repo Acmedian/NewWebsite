@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import { products, company } from '../../data/site.js';
+---
+<Base title="Products — AI built in-house" description="Eleven AI products built by Acmedian: Veda, QURA, Dastavez, Aegis, Resilience, RecruitAI, TenderForge and more. Status stated honestly on every one." canonical="/products">
+  <section class="hero" style="padding-bottom:clamp(36px,5vw,64px)">
+    <Field />
+    <div class="wrap">
+      <p class="eye">Products</p>
+      <h1 class="big split" style="font-size:clamp(38px,7vw,96px)">Eleven, built in-house.</h1>
+      <p class="lede r">We build what we need and what our clients ask for. Some are deployed with clients, some sharpen our own delivery, some are still being built. Each one says which.</p>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <p class="eye">Flagship</p>
+      <div class="flag">
+        {products.flagship.map((p) => (
+          <a class="fc r" href={`/products/${p.slug}`}>
+            <div class="tag">{p.tag}</div>
+            <h3>{p.name}</h3>
+            <p>{p.short}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave flip={true} />
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head"><p class="eye">Also built</p><h2>The rest of the portfolio.</h2></div>
+      <div class="cards">
+        {products.rest.map((p) => (
+          <a class="c" href={`/products/${p.slug}`} style="text-decoration:none;color:inherit;display:block">
+            <h3>{p.name}</h3>
+            <p>{p.short}</p>
+            <span class="go">{p.status}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow" style="left:-20vmax;right:auto"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Want to see one working?</h2>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(12px,1.4vw,18px);margin-top:clamp(20px,3vw,32px)}
+  .fc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);
+    padding:clamp(24px,2.8vw,34px);text-decoration:none;display:block;backdrop-filter:blur(14px);
+    transition:transform .45s cubic-bezier(.2,.7,.3,1),border-color .45s,background .45s}
+  .fc:hover{transform:translateY(-8px);border-color:rgba(117,215,242,.45);background:rgba(255,255,255,.10)}
+  .fc .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#9BDCE4}
+  .fc h3{color:#fff;font-size:clamp(26px,3.4vw,40px);font-weight:300;margin-top:12px}
+  .fc p{color:#CBDFE2;font-size:clamp(14.5px,1.15vw,16.5px);margin-top:14px}
+</style>

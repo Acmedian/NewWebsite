@@ -1,0 +1,31 @@
+---
+import { clients } from '../data/site.js';
+const { heading = 'Who we have delivered for' } = Astro.props;
+---
+<div class="clients">
+  <p class="eye">Clients</p>
+  <h2 class="ch">{heading}</h2>
+  <ul class="grid">
+    {clients.map((c, i) => (
+      <li class="r" style={`--i:${i}`}>
+        <span class="n">{c.name}</span>
+        <span class="w">{c.what}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="note">
+    Several of these engagements reached their end client through partner or agency contracts.
+  </p>
+</div>
+
+<style>
+  .ch{font-size:clamp(28px,4.4vw,54px);font-weight:200;margin-top:12px;max-width:20ch}
+  .grid{list-style:none;margin:clamp(28px,4vw,46px) 0 0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .grid li{background:#fff;padding:clamp(20px,2.4vw,28px);transition:background .35s,transform .35s}
+  .grid li:hover{background:var(--mist)}
+  .n{display:block;font-family:Poppins,sans-serif;font-weight:400;font-size:clamp(19px,2vw,24px);color:#000}
+  .w{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+  .note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+</style>

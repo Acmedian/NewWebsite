@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Form from '../../components/Form.astro';
+import { company } from '../../data/site.js';
+import { endpoints } from '../../data/cms.js';
+---
+<Base title="Submit your CV" description="Join Acmedian's talent pool. QA, automation, development, business analysis and project management roles across India." canonical="/staffing/submit-cv">
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,52px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/staffing">Staffing</a> <span>/</span> <span aria-current="page">Submit your CV</span></nav>
+      <p class="eye" style="margin-top:22px">For candidates</p>
+      <h1 class="big split" style="font-size:clamp(36px,6.4vw,84px)">Send us your CV.</h1>
+      <p class="lede r">We will read it. If there is a fit now we will call; if not, you stay in the pool and we call when a role matches. We do not forward CVs to clients without telling you first.</p>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:clamp(36px,4vw,60px)">
+    <div class="wrap">
+      <Form id="cvForm" endpoint={endpoints.cv} email={company.email} fallbackSubject="CV submission">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="rowf">
+            <label><span class="lb">Full name *</span><input name="Name" type="text" required autocomplete="name" /></label>
+            <label><span class="lb">Email *</span><input name="Email" type="email" required autocomplete="email" /></label>
+          </div>
+          <div class="rowf">
+            <label><span class="lb">Phone *</span><input name="Phone" type="tel" required autocomplete="tel" /></label>
+            <label><span class="lb">Current location *</span><input name="Location" type="text" required /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your experience</legend>
+          <div class="rowf">
+            <label><span class="lb">Primary skill *</span>
+              <select name="Skill" required>
+                <option value="">Choose one</option>
+                <option>Manual QA</option><option>Test automation</option><option>Performance testing</option>
+                <option>Accessibility testing</option><option>Frontend development</option><option>Backend development</option>
+                <option>Mobile development</option><option>Business analysis</option><option>Project management</option>
+                <option>DevOps</option><option>Recruitment</option><option>Other</option>
+              </select>
+            </label>
+            <label><span class="lb">Total experience *</span>
+              <select name="Experience" required>
+                <option value="">Choose one</option>
+                <option>Fresher</option><option>1–3 years</option><option>3–5 years</option>
+                <option>5–8 years</option><option>8–12 years</option><option>12+ years</option>
+              </select>
+            </label>
+          </div>
+          <label><span class="lb">Key tools and frameworks</span>
+            <input name="Tools" type="text" placeholder="Playwright, Cypress, Jira, Appium…" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Availability and expectations</legend>
+          <div class="rowf">
+            <label><span class="lb">Notice period *</span>
+              <select name="Notice" required>
+                <option value="">Choose one</option>
+                <option>Immediate</option><option>15 days</option><option>30 days</option>
+                <option>60 days</option><option>90 days</option>
+              </select>
+            </label>
+            <label><span class="lb">Open to</span>
+              <select name="Openness">
+                <option>Full time</option><option>Contract</option><option>Either</option>
+              </select>
+            </label>
+          </div>
+          <div class="rowf">
+            <label><span class="lb">Current CTC</span><input name="Current CTC" type="text" placeholder="₹ per annum" /><span class="hint">Optional, but it saves a call.</span></label>
+            <label><span class="lb">Expected CTC</span><input name="Expected CTC" type="text" placeholder="₹ per annum" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your CV</legend>
+          <label><span class="lb">Upload *</span>
+            <input name="CV" type="file" accept=".pdf,.doc,.docx" required />
+            <span class="hint">PDF or Word, up to 8 MB.</span>
+          </label>
+          <label><span class="lb">Anything we should know</span><textarea name="Notes" rows="4"></textarea></label>
+          <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px">
+            <input type="checkbox" name="Consent" required style="width:auto;min-height:auto;margin-top:4px" />
+            <span class="hint" style="margin:0">I agree that Acmedian may store my details to consider me for current and future roles. I can ask for them to be deleted at any time by emailing {company.email}.</span>
+          </label>
+        </fieldset>
+      </Form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs{font-size:13.5px;color:var(--muted)}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs span{margin:0 6px}
+</style>

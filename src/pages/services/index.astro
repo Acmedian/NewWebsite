@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import { serviceGroups, company } from '../../data/site.js';
+---
+<Base
+  title="Services — QA, development and transformation"
+  description="Seventeen service lines across quality engineering, software development and transformation. Accessibility, automation, performance, localisation, web, mobile, Agile and DevOps."
+  canonical="/services"
+>
+  <section class="hero" style="padding-bottom:clamp(36px,5vw,64px)">
+    <Field />
+    <div class="wrap">
+      <p class="eye">Services</p>
+      <h1 class="big split" style="font-size:clamp(38px,7vw,96px)">Seventeen ways in.</h1>
+      <p class="lede r">Most clients start with one service and end up using two. The delivery team, the standards and the people are the same across all of them.</p>
+    </div>
+  </section>
+
+  {serviceGroups.map((g, gi) => (
+    <section class={gi % 2 === 0 ? 'light' : 'light'} style={gi % 2 ? 'background:var(--mist)' : ''}>
+      <div class="wrap">
+        <div class="head">
+          <p class="eye">{String(gi + 1).padStart(2, '0')}</p>
+          <h2>{g.title}</h2>
+          <p>{g.blurb}</p>
+        </div>
+        <div class="cards">
+          {g.services.map((s) => (
+            <a class="c" href={`/services/${s.slug}`} style="text-decoration:none;color:inherit;display:block">
+              <h3>{s.name}</h3>
+              <p>{s.short}</p>
+              <span class="go">Read more →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Packages</p>
+        <h2>Fixed scope, fixed turnaround</h2>
+        <p>
+          Some of this work we do often enough to have scoped it properly — accessibility audits,
+          AI evaluation sets, localization passes, automation starter suites, performance baselines.
+          Defined deliverable, defined timeline, also listed on our Upwork agency profile.
+        </p>
+      </div>
+      <p class="r" style="margin-top:clamp(24px,3vw,34px);font-size:17px">
+        <a href="/packages" style="color:var(--signal);font-weight:500">See the packages &rarr;</a>
+      </p>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Not sure which one you need?</h2>
+      <p class="r" style="margin-top:18px;max-width:56ch;font-size:clamp(16px,1.4vw,19px)">
+        Describe what you are shipping. We will tell you what is worth testing and what is not.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

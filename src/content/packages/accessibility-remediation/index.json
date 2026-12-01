@@ -1,0 +1,13 @@
+{
+  "title": "Accessibility remediation support",
+  "service": "accessibility-testing",
+  "blurb": "We work alongside your developers to close the findings — pairing on the hard ones, verifying each fix as it lands rather than in one audit at the end.",
+  "includes": [
+    "Fix verification per pull request",
+    "Pattern guidance for recurring issues",
+    "Final conformance statement of what was tested"
+  ],
+  "turnaround": "Ongoing",
+  "url": "",
+  "order": 20
+}

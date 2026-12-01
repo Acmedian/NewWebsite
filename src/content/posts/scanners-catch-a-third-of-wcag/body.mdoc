@@ -1,0 +1,61 @@
+---
+title: "Why an accessibility scanner tells you a third of the story"
+date: 2026-11-30
+author: "Acmedian"
+summary: "Automated accessibility tooling is fast, cheap and worth running — and it finds roughly a third of the WCAG success criteria. Here is what sits in the other two thirds, and why it is the part that gets organisations sued."
+topics:
+  - "Accessibility"
+  - "WCAG"
+  - "Testing strategy"
+service: "accessibility-testing"
+draft: false
+---
+
+A scanner runs against your site, reports eleven colour-contrast failures and four missing form labels, and your team fixes all fifteen. The dashboard goes green. Somebody writes "accessibility: done" in a status report.
+
+Then a screen reader user tries to complete a purchase and cannot.
+
+## What automation is genuinely good at
+
+Automated tooling is excellent at anything that can be decided by inspecting markup against a rule. Contrast ratios between two declared colours. Images with no `alt` attribute at all. Form inputs with no associated label. Duplicate element IDs. Missing page language. Empty links and buttons.
+
+Run it. Run it in CI, on every pull request, so these never accumulate. It costs almost nothing and it stops the easy failures from ever reaching production.
+
+What it cannot do is judge.
+
+## The part a rule cannot decide
+
+Consider alternative text. A scanner confirms that `alt` exists. It cannot tell you that a product photograph is described as `"image1"`, or that a chart showing a five-year revenue decline is described as `"graph"`. Both pass. Both are useless to the person relying on them.
+
+The same gap runs through most of WCAG:
+
+- **Focus order** — every element is reachable by keyboard, but the order jumps from the header to the footer and back into the middle of a form. Technically conformant, practically unusable.
+- **Error identification** — the field turns red. Nothing announces what went wrong, so a screen reader user knows only that something, somewhere, was rejected.
+- **Meaningful sequence** — the visual layout reads in one order and the DOM in another.
+- **Name, role, value** — a custom dropdown built from `div` elements may expose a role, and still never announce which option is selected.
+- **Status messages** — the cart updates, the live region does not fire, and the change is silent.
+
+Each of those needs a person who knows what the component is supposed to do, using it the way someone who depends on assistive technology would.
+
+## The number that matters
+
+Industry estimates put automated coverage at roughly 30 to 40 percent of the WCAG 2.1 AA success criteria. That figure is worth sitting with, because it is usually quoted the other way round — as a strength.
+
+It also understates the problem, because the criteria automation cannot check are disproportionately the ones that block task completion. A low-contrast label is a barrier. A keyboard trap in a checkout flow is a wall.
+
+## What a real audit looks like
+
+Testing with the assistive technology, on the platforms people use:
+
+- NVDA and JAWS on Windows, VoiceOver on macOS and iOS, TalkBack on Android
+- Keyboard-only navigation through every flow, start to finish
+- 200 percent zoom and 400 percent reflow, which breaks more layouts than anything else on this list
+- Task-based testing — not "does this page conform" but "can this person open an account"
+
+And findings reported against the specific success criterion each one fails, with the code-level fix, in severity order. A list of 300 undifferentiated issues is not a report; it is a way of making sure nothing gets fixed.
+
+## Where this leaves the scanner
+
+Keep it. Automate it. Let it hold the line on the mechanical failures so your audit budget is spent on the judgement calls.
+
+Just stop treating a green dashboard as an answer to a question it was never able to ask.

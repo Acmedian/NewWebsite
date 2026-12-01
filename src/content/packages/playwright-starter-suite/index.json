@@ -1,0 +1,14 @@
+{
+  "title": "Playwright automation starter suite",
+  "service": "automation-testing",
+  "blurb": "A regression suite covering your critical paths, running in your CI on every pull request, in your repository, with a README your team can follow.",
+  "includes": [
+    "Page objects and stable locators",
+    "15–25 critical-path tests",
+    "CI integration and parallel execution",
+    "Handover session with your team"
+  ],
+  "turnaround": "3–4 weeks",
+  "url": "",
+  "order": 60
+}

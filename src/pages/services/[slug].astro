@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import Wave from '../../components/Wave.astro';
+import Packages from '../../components/Packages.astro';
+import { allServices, company } from '../../data/site.js';
+import { serviceContent, fallbackContent } from '../../data/service-content.js';
+import { catalogFor, upwork } from '../../data/cms.js';
+
+export function getStaticPaths() {
+  return allServices.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const content = serviceContent[service.slug] ?? fallbackContent(service);
+const packages = catalogFor(service.slug);
+const related = (content.related ?? [])
+  .map((slug) => allServices.find((s) => s.slug === slug))
+  .filter(Boolean);
+
+// simple **bold** support for list items written in the content file
+const md = (t) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const schema = content.faqs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: content.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+---
+<Base
+  title={`${content.h1} services`}
+  description={content.lede}
+  canonical={`/services/${service.slug}`}
+  schema={schema}
+>
+  <section class="hero" style="padding-bottom:clamp(36px,5vw,64px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span> <a href="/services">Services</a> <span>/</span>
+        <span aria-current="page">{content.h1}</span>
+      </nav>
+      <p class="eye" style="margin-top:22px">{service.group}</p>
+      <h1 class="big split" style="font-size:clamp(36px,6.4vw,84px)">{content.h1}</h1>
+      <p class="lede r">{content.lede}</p>
+      <div class="ctarow r">
+        <a class="btn" href="/contact"><span>Scope this with us</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:clamp(40px,6vw,72px)">
+    <div class="wrap">
+      <article class="prose r">
+        {content.intro.map((p) => <p>{p}</p>)}
+
+        {content.sections.map((s) => (
+          <>
+            <h2>{s.h2}</h2>
+            {s.body?.map((p) => <p>{p}</p>)}
+            {s.list && (
+              <ul>
+                {s.list.map((li) => <li set:html={md(li)} />)}
+              </ul>
+            )}
+          </>
+        ))}
+
+        {content.draft && (
+          <p class="draft">This page is a placeholder. Full copy for {content.h1.toLowerCase()} is still being written.</p>
+        )}
+      </article>
+
+      {content.faqs?.length > 0 && (
+        <div class="faqwrap r">
+          <h2 style="font-size:clamp(26px,3.2vw,38px);font-weight:300">Questions we get asked</h2>
+          <div class="faq">
+            {content.faqs.map((f) => (
+              <details>
+                <summary>{f.q}</summary>
+                <div class="a">{f.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {packages.length > 0 && (
+    <section class="light" style="padding-top:clamp(34px,4vw,58px)">
+      <div class="wrap">
+        <p class="eye">Fixed-scope packages</p>
+        <h2 style="font-size:clamp(26px,3.4vw,40px);font-weight:300;margin-top:12px;max-width:24ch">
+          Or start with a defined piece of work.
+        </h2>
+        <p class="r" style="margin-top:14px;max-width:58ch;color:var(--slate)">
+          Scoped, priced and deliverable on a fixed turnaround{upwork.profile ? ', and listed on our Upwork agency profile if your procurement prefers that route' : ''}.
+        </p>
+        <Packages items={packages} />
+        <p class="r" style="margin-top:clamp(22px,2.6vw,30px);font-size:15.5px">
+          <a href="/packages" style="color:var(--signal);font-weight:500">All fixed-scope packages &rarr;</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section class="light" style="background:var(--mist);padding-top:clamp(40px,5vw,72px)">
+      <div class="wrap">
+        <p class="eye">Often paired with</p>
+        <div class="cards" style="margin-top:22px">
+          {related.map((r) => (
+            <a class="c" href={`/services/${r.slug}`}>
+              <h3>{r.name}</h3>
+              <p>{r.short}</p>
+              <span class="go">Read more →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:18ch">Want this scoped against your release?</h2>
+      <p class="r" style="margin-top:18px;max-width:56ch;font-size:clamp(16px,1.4vw,19px)">
+        Tell us what you are shipping and when. You will get a scope and a number, not a brochure.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs{font-size:13.5px;color:var(--muted)}
+  .crumbs a{color:var(--muted);text-decoration:none}
+  .crumbs a:hover{color:var(--signal)}
+  .crumbs span{margin:0 6px}
+  .faqwrap{margin-top:clamp(48px,6vw,80px)}
+  .draft{margin-top:28px;padding:16px 20px;background:var(--mist);border-radius:12px;
+    font-size:15px;color:var(--slate)}
+  .cards a.c{text-decoration:none;color:inherit;display:block}
+</style>

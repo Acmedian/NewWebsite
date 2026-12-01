@@ -1,0 +1,14 @@
+{
+  "title": "Localization QA pass",
+  "service": "localization-testing",
+  "blurb": "Language, layout and locale checked in context by people — the mistranslation that is grammatically fine and contextually wrong, plus everything translation does to a layout designed in English.",
+  "includes": [
+    "In-context linguistic review per locale",
+    "Layout, truncation and RTL checks",
+    "Date, number, currency and name-order formats",
+    "Issue log with screenshots"
+  ],
+  "turnaround": "1–2 weeks per locale",
+  "url": "",
+  "order": 50
+}

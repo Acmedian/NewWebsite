@@ -1,0 +1,13 @@
+---
+const { flip = false, fill = 'var(--ink)', d } = Astro.props;
+const paths = [
+  'M0,64 C240,120 420,8 720,40 C1020,72 1200,112 1440,56 L1440,120 L0,120 Z',
+  'M0,56 C240,112 460,16 720,52 C980,88 1200,8 1440,60 L1440,0 L0,0 Z',
+  'M0,72 C260,16 440,108 720,64 C1000,20 1220,104 1440,48 L1440,120 L0,120 Z',
+  'M0,48 C220,104 480,12 720,56 C960,100 1210,20 1440,68 L1440,0 L0,0 Z',
+];
+const path = d ?? paths[flip ? 1 : 0];
+---
+<div class="wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill={fill} d={path}></path></svg>
+</div>

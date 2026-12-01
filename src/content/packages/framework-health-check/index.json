@@ -1,0 +1,13 @@
+{
+  "title": "Test framework health check",
+  "service": "test-automation-framework",
+  "blurb": "An honest assessment of an existing suite — what is salvageable, what should be rewritten, what the flakiness is costing you, and which is cheaper.",
+  "includes": [
+    "Structure and maintenance-cost review",
+    "Flakiness root-cause analysis",
+    "Prioritised remediation plan"
+  ],
+  "turnaround": "1 week",
+  "url": "",
+  "order": 70
+}

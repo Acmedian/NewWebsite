@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import Wave from '../components/Wave.astro';
+import { company } from '../data/site.js';
+
+const stages = [
+  { n: '01', t: 'Tender and scope', d: 'We read the RFP properly, ask the clarification questions that matter, and bid only where we can deliver.' },
+  { n: '02', t: 'Requirements on the ground', d: 'Our BAs sit with the department. Public sector requirements change between the document and the desk.' },
+  { n: '03', t: 'Build', d: 'Multilingual by default, offline-tolerant where connectivity is uneven, auditable from the first commit.' },
+  { n: '04', t: 'UAT and sign-off', d: 'Tested against the specification the department will be audited on, not against our own assumptions.' },
+  { n: '05', t: 'Deploy and support', d: 'Deployment on government infrastructure where required, with handover documentation that survives staff rotation.' },
+];
+---
+<Base
+  title="Government — software delivery for the public sector"
+  description="Acmedian builds software for state government departments in India, including document intelligence and agricultural platforms, and operates a deployment with a Government of India department. GeM-registered."
+  canonical="/government"
+>
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,56px)">
+    <Field />
+    <div class="wrap">
+      <p class="eye">Public sector</p>
+      <h1 class="big split" style="font-size:clamp(38px,7vw,96px)">Built for how government actually works.</h1>
+      <p class="lede r">
+        Long procurement, multilingual users, uneven connectivity, and auditors who read everything.
+        We have delivered into that, and we build for it rather than around it.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href="/contact"><span>Talk about a tender</span></a>
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow"></div>
+    <div class="wrap">
+      <p class="eye">How a public sector engagement runs</p>
+      <h2 class="r" style="margin-top:12px;max-width:18ch">From tender to handover.</h2>
+
+      <ol class="flow" aria-label="Stages of a public sector engagement">
+        {stages.map((s, i) => (
+          <li class="stage r" style={`--i:${i}`}>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Wave flip={true} />
+
+  <section class="light">
+    <div class="wrap">
+      <div class="head">
+        <p class="eye">Where we have delivered</p>
+        <h2>What we have built for government.</h2>
+        <p>Department names withheld unless a client has cleared them. Details available under NDA for evaluators.</p>
+      </div>
+      <div class="cards">
+        <div class="c r">
+          <h3>Document intelligence</h3>
+          <p>Multilingual OCR and document understanding for a state government department — extracting structure from scanned records in Indian languages where off-the-shelf OCR fails.</p>
+          <span class="go">Deployed</span>
+        </div>
+        <div class="c r">
+          <h3>Agricultural market linkage</h3>
+          <p>A platform connecting growers to market under a donor-funded state horticulture programme — garden management, planning and linkage in one system.</p>
+          <span class="go">In delivery</span>
+        </div>
+        <div class="c r">
+          <h3>Defence sector deployment</h3>
+          <p>Agentless device management and cognitive assessment, running inside a Government of India department.</p>
+          <span class="go">Deployed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" style="background:var(--mist)">
+    <div class="wrap">
+      <div class="head"><p class="eye">For evaluators</p><h2>Procurement details.</h2></div>
+      <div class="facts r">
+        <div class="f"><span class="k">Entity</span><span class="v">{company.legal}</span></div>
+        <div class="f"><span class="k">CIN</span><span class="v">{company.cin}</span></div>
+        <div class="f"><span class="k">GSTIN</span><span class="v">{company.gstin}</span></div>
+        <div class="f"><span class="k">LIN</span><span class="v">{company.lin}</span></div>
+        <div class="f"><span class="k">Udyam</span><span class="v">Registered — MSE, Punjab</span></div>
+        <div class="f"><span class="k">GeM</span><span class="v">Seller, service catalogues live</span></div>
+        <div class="f"><span class="k">Registered office</span><span class="v">{company.registered}</span></div>
+        <div class="f"><span class="k">Delivery centres</span><span class="v">{company.offices.join(' · ')}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <Wave />
+
+  <section class="dark">
+    <div class="glow" style="left:-20vmax;right:auto"></div>
+    <div class="wrap">
+      <h2 class="r" style="max-width:20ch">Have a tender we should look at?</h2>
+      <p class="r" style="margin-top:18px;max-width:54ch;font-size:clamp(16px,1.4vw,19px)">
+        Send it across. We will tell you honestly whether we can deliver it, and say so if we cannot.
+      </p>
+      <div class="ctarow r">
+        <a class="btn" href={`mailto:${company.email}`}><span>{company.email}</span></a>
+        <a class="btn line" href={`tel:${company.phoneHref}`}><span>{company.phone}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flow{list-style:none;margin:clamp(30px,4vw,48px) 0 0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;position:relative}
+  .flow::before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;
+    background:linear-gradient(90deg,rgba(117,215,242,.1),rgba(117,215,242,.55),rgba(117,215,242,.1))}
+  .stage{position:relative;padding:34px clamp(14px,1.6vw,22px) 0 0;transition-delay:calc(var(--i) * 110ms)}
+  .dot{position:absolute;left:0;top:5px;width:13px;height:13px;border-radius:50%;background:#0B1718;
+    border:2px solid #4FD1C5;box-shadow:0 0 0 5px rgba(79,209,197,.14)}
+  .stage::after{content:"";position:absolute;left:0;top:11px;width:13px;height:13px;border-radius:50%;
+    background:#4FD1C5;opacity:.5;animation:pulse 3.4s ease-out infinite;animation-delay:calc(var(--i) * .6s)}
+  @keyframes pulse{0%{transform:scale(.4);opacity:.6}70%,100%{transform:scale(2.6);opacity:0}}
+  .stage .n{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#9BDCE4;letter-spacing:.12em}
+  .stage h3{color:#fff;font-size:clamp(17px,1.7vw,20px);font-weight:400;margin-top:8px}
+  .stage p{color:#B6CFD3;font-size:clamp(13.5px,1.05vw,15px);margin-top:9px;line-height:1.6}
+  @media (prefers-reduced-motion:reduce){.stage::after{animation:none;opacity:0}}
+  @media (max-width:760px){
+    .flow::before{left:6px;right:auto;top:0;bottom:0;width:1px;height:auto;
+      background:linear-gradient(180deg,rgba(117,215,242,.1),rgba(117,215,242,.5),rgba(117,215,242,.1))}
+    .stage{padding:0 0 26px 30px}
+    .dot,.stage::after{top:4px}
+  }
+
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));
+    gap:0 clamp(20px,3vw,40px);margin-top:clamp(22px,3vw,34px)}
+  .f{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);
+    font-size:clamp(14px,1.1vw,15.5px)}
+  .f .k{color:var(--slate)}
+  .f .v{font-weight:600;text-align:right;color:#000}
+</style>

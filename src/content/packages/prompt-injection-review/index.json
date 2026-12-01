@@ -1,0 +1,13 @@
+{
+  "title": "Prompt injection and safety review",
+  "service": "ai-testing",
+  "blurb": "Adversarial testing of an LLM feature — instructions hidden in retrieved content, attempts to override the system prompt, and tool calls an agent should refuse.",
+  "includes": [
+    "Injection and jailbreak test battery",
+    "Agent tool-use boundary testing",
+    "Findings with reproduction prompts"
+  ],
+  "turnaround": "1–2 weeks",
+  "url": "",
+  "order": 40
+}
