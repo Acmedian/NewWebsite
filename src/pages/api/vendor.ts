@@ -1,11 +1,13 @@
 /* Vendor empanelment form handler.
 
-   Stores submissions in D1. No email is sent — check them with:
+   Field names below match the inputs in src/pages/staffing/vendor-empanelment.astro
+   exactly, including capitals and spaces. If a field is renamed there, rename it here.
+
+   Submissions are stored in D1. No email is sent. Read them with:
      npx wrangler d1 execute acmedian-forms --remote \
        --command "SELECT * FROM vendor_submissions ORDER BY created_at DESC LIMIT 50"
 
-   Turnstile verification runs only when TURNSTILE_SECRET is set, so the form
-   works before the keys exist and tightens once they do. */
+   Turnstile verification runs only when TURNSTILE_SECRET is set. */
 
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
@@ -51,7 +53,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json(400, { ok: false, error: 'Could not read the submitted form.' });
   }
 
-  /* Honeypot: a field hidden from people and irresistible to bots.
+  /* Honeypot: hidden from people, irresistible to bots.
      Answer as if it worked — telling a bot it failed only teaches it. */
   if (clean(form.get('website'))) return json(200, { ok: true });
 
@@ -61,16 +63,21 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const row = {
-    company: clean(form.get('company'), 200),
-    contact: clean(form.get('contact'), 120),
-    email: clean(form.get('email'), 200),
-    phone: clean(form.get('phone'), 40),
-    website: clean(form.get('site'), 200),
-    city: clean(form.get('city'), 120),
-    team_size: clean(form.get('team'), 60),
-    specialisms: clean(form.get('specialisms'), 600),
-    clients: clean(form.get('clients'), 600),
-    notes: clean(form.get('notes'), 2000),
+    company: clean(form.get('Company'), 200),
+    website: clean(form.get('Website'), 200),
+    gstin: clean(form.get('GSTIN'), 30),
+    pan: clean(form.get('PAN'), 20),
+    established: clean(form.get('Established'), 10),
+    cities: clean(form.get('Cities'), 300),
+    recruiters: clean(form.get('Recruiters'), 60),
+    turnaround: clean(form.get('Turnaround'), 60),
+    tech_areas: clean(form.get('Tech areas'), 600),
+    current_clients: clean(form.get('Current clients'), 1000),
+    contact_name: clean(form.get('Contact name'), 120),
+    designation: clean(form.get('Designation'), 120),
+    email: clean(form.get('Email'), 200),
+    phone: clean(form.get('Phone'), 40),
+    terms_read: form.get('Terms read') ? 1 : 0,
   };
 
   if (!row.company || !row.email) {
@@ -92,21 +99,27 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     await db
       .prepare(
         `INSERT INTO vendor_submissions
-           (company, contact, email, phone, website, city, team_size,
-            specialisms, clients, notes, ip, user_agent, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+           (company, website, gstin, pan, established, cities, recruiters, turnaround,
+            tech_areas, current_clients, contact_name, designation, email, phone,
+            terms_read, ip, user_agent, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         row.company,
-        row.contact,
+        row.website,
+        row.gstin,
+        row.pan,
+        row.established,
+        row.cities,
+        row.recruiters,
+        row.turnaround,
+        row.tech_areas,
+        row.current_clients,
+        row.contact_name,
+        row.designation,
         row.email,
         row.phone,
-        row.website,
-        row.city,
-        row.team_size,
-        row.specialisms,
-        row.clients,
-        row.notes,
+        row.terms_read,
         clientAddress ?? '',
         (request.headers.get('user-agent') ?? '').slice(0, 300),
         new Date().toISOString()
