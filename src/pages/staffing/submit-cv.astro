@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import Form from '../../components/Form.astro';
 import { company } from '../../data/site.js';
-import { endpoints } from '../../data/cms.js';
+import { settings } from '../../data/cms.js';
 ---
 <Base title="Submit your CV" description="Join Acmedian's talent pool. QA, automation, development, business analysis and project management roles across India." canonical="/staffing/submit-cv">
   <section class="hero" style="padding-bottom:clamp(30px,4vw,52px)">
@@ -18,7 +18,7 @@ import { endpoints } from '../../data/cms.js';
 
   <section class="light" style="padding-top:clamp(36px,4vw,60px)">
     <div class="wrap">
-      <Form id="cvForm" endpoint={endpoints.cv} email={company.email} fallbackSubject="CV submission">
+      <Form id="cvForm" endpoint="/api/cv" email={company.email} fallbackSubject="CV submission" turnstileKey={settings.turnstileKey}>
         <fieldset>
           <legend>About you</legend>
           <div class="rowf">
@@ -93,6 +93,9 @@ import { endpoints } from '../../data/cms.js';
       </Form>
     </div>
   </section>
+  {settings.turnstileKey && (
+    <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+  )}
 </Base>
 
 <style>

@@ -31,23 +31,44 @@ stored in a database, and the published site needs no server to serve content.
 
 ## Deployment
 
-Cloudflare Pages, connected to this repository.
+Cloudflare **Workers**, not Pages — the `@astrojs/cloudflare` adapter dropped
+Pages support. GitHub Actions builds and deploys on every push to `main`:
 
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-- **Node version:** 22 or later
+```
+npm run build
+npx wrangler deploy -c dist/server/wrangler.json
+```
 
-Environment variables:
+Bindings live in `wrangler.jsonc` at the repository root, which the adapter
+merges into the generated `dist/server/wrangler.json`:
 
-| Variable | Needed for | Value |
+| Binding | Kind | Name |
 | --- | --- | --- |
-| `KEYSTATIC_GITHUB_REPO` | CMS in production | `owner/repo` for this repository |
+| `DB` | D1 | `acmedian-forms` |
+
+CVs are not stored on Cloudflare. They go to Supabase Storage in the same
+project RecruitAI uses, bucket `cvs`, private, written with the
+`careers@acmedian.com` login. R2 would need a card on the Cloudflare account;
+this reuses what is already paid for and keeps CVs beside RecruitAI's own data.
+
+Worker secrets, each set with `npx wrangler secret put <NAME>`:
+
+| Secret | Needed for | Value |
+| --- | --- | --- |
 | `KEYSTATIC_GITHUB_CLIENT_ID` | CMS sign-in | From the GitHub App (below) |
 | `KEYSTATIC_GITHUB_CLIENT_SECRET` | CMS sign-in | From the GitHub App |
 | `KEYSTATIC_SECRET` | CMS sessions | Any long random string |
+| `TURNSTILE_SECRET` | Spam checks on both forms | Turnstile widget secret key |
+| `RECRUITAI_EMAIL` | Forwarding CVs to RecruitAI | `careers@acmedian.com` |
+| `RECRUITAI_PASSWORD` | Forwarding CVs to RecruitAI | That user's Supabase password |
 
-Without `KEYSTATIC_GITHUB_REPO` the CMS falls back to local filesystem mode,
-which works in development and does nothing useful in production.
+The repository for the CMS is hardcoded in `keystatic.config.ts` rather than
+read from the environment, because it is needed when the config is bundled and
+the build runs in GitHub Actions, which has no access to the Worker's secrets.
+
+Without `TURNSTILE_SECRET` the forms accept submissions without a spam check.
+Without the two `RECRUITAI_` secrets a CV is still stored, and its row is
+marked `skipped` instead of being forwarded.
 
 ### GitHub App for CMS sign-in
 
@@ -68,12 +89,14 @@ repository access cannot sign in to the CMS, which is the access control.
 - `upworkProfile` and each package's Upwork catalog URL — in Site settings and
   Fixed-scope packages. Until a package has a URL its card points at the contact
   form rather than a dead link.
-- `cvEndpoint` — the RecruitAI endpoint. Empty means the CV form falls back to a
-  pre-filled email.
-- `vendorEndpoint` — a Cloudflare form handler, plus Turnstile for spam.
-- Photographs for the About page and the case study covers, which currently use
-  generated diagrams.
-- Real figures in the case study stat tiles.
+- A way to read submissions without the command line. Both forms write to D1;
+  until then, query it with `wrangler d1 execute` (see the comment at the top of
+  each handler) and fetch a CV with
+  a CV from Supabase Storage with the curl command in the handler's header comment.
+- Re-forwarding CVs whose `recruitai_status` is not `created` or `duplicate`.
+  Nothing does this yet, so check that column now and then.
+- `cvEndpoint` and `vendorEndpoint` in Site settings are legacy. Both forms post
+  to their own routes now; the settings are ignored and can be removed.
 
 ## Notes for whoever picks this up
 

@@ -1,5 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Merged into the adapter-generated dist/server/wrangler.json at deploy time.
   "d1_databases": [
     {
       "binding": "DB",
