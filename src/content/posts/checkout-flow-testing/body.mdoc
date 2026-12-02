@@ -1,0 +1,55 @@
+---
+title: "What we actually test on a checkout flow"
+date: 2026-12-02
+author: "Acmedian"
+summary: "A checkout has maybe six screens and perhaps two hundred ways to fail. Here is the inventory we work through on an e-commerce engagement, and which parts are worth automating."
+topics:
+  - "Functional testing"
+  - "E-commerce"
+  - "Test strategy"
+service: "functional-testing"
+draft: false
+---
+
+Every e-commerce brief says the same thing: the site has been redesigned, launch is in three weeks, make sure nothing is broken. What follows is the inventory we actually work through, and — more usefully — the parts that matter most.
+
+## Browsing and search
+
+The easy half. Products render with images and descriptions, categories are correct, sorting by price or popularity does what it says, product pages carry details, reviews and ratings.
+
+Search is where it gets interesting, because search is where intent lives. A search box that returns nothing for a plural, or for a brand name with a space in it, costs you the sale from the customer who knew exactly what they wanted. We test misspellings, partial words, category filters applied on top of a query, and the empty-result state — because "no products found" with no suggested alternative is a dead end a designer rarely sees.
+
+## The cart
+
+Add an item. Add it again — does the quantity increment or does a second line appear? Remove the last item: does the cart empty cleanly or render a broken total? Update quantity to zero. Update it to 999. Leave the cart for two days and come back.
+
+The cart is a state machine that most teams treat as a list, and almost every cart bug is a state transition nobody drew.
+
+## Checkout
+
+Shipping method selection, address entry, payment method, order review, submission. Each step is simple; the failure modes are in the seams:
+
+- Back-button behaviour mid-checkout — does it preserve what was entered, or silently reset?
+- Address validation rejecting legitimate addresses, which is a per-market problem and the reason we test with real local formats rather than invented ones
+- Session expiry partway through, which is the one nobody tests and everybody encounters
+- Double submission on a slow connection — one order, or two?
+
+## Accounts
+
+Registration, login, password reset, editing details. The reset flow deserves its own attention: expired tokens, tokens used twice, reset requested for an address that is not registered. That last one should not confirm whether the address exists — which is a security requirement, not a functional one, and the two are easy to confuse.
+
+## Performance and security
+
+Load testing against the expected peak, stress testing past it, and speed testing on the pages that actually matter — the product page and the checkout, not the homepage. For security, the checkout specifically: payment handling, data in transit, and whether a user can reach another user's order by changing an id in a URL.
+
+## What is worth automating
+
+The regression paths. Browse, add, checkout, confirm — on every build, because they break quietly and they are the ones that cost money.
+
+What stays manual: anything involving judgement about whether the experience makes sense, anything with a real payment provider in the loop, and the first pass on any new feature. Automating a flow before it has stabilised means maintaining the test and the feature at the same time, and you will lose that race.
+
+## The order we work in
+
+Risk first, not structure. What do customers do most, what breaks most, what costs most when it fails. On a retail site that is almost always: checkout, then search, then the cart, then everything else.
+
+A test plan that works through the site in menu order is a test plan written for the tester's convenience, not the client's.

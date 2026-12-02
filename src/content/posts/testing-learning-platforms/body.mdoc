@@ -1,0 +1,52 @@
+---
+title: "Testing an online learning platform: the parts that break"
+date: 2026-12-02
+author: "Acmedian"
+summary: "Course content, assessments, progress tracking and accessibility. Three of those four are usually tested properly, and the fourth is where the complaints come from."
+topics:
+  - "Functional testing"
+  - "Accessibility"
+  - "eLearning"
+service: "functional-testing"
+draft: false
+---
+
+Learning platforms look like content sites and behave like applications. The content is the easy part. What breaks is everything that remembers where a learner got to.
+
+## Content delivery
+
+Courses display with their descriptions, objectives and prerequisites. Content is organised into modules and lessons in the order the designer intended. Video plays, quizzes load, assignments can be submitted.
+
+The defect we find most often here is not a broken page — it is content that renders correctly on the designer's laptop and badly on a 5-inch screen or an eight-year-old Android tablet, which is what a significant share of learners are actually using. If your audience includes anyone studying on a phone on a commute, test on the phone, not on a narrowed browser window.
+
+## Assessments
+
+This is where real damage happens, because an assessment defect affects a learner's record rather than their afternoon.
+
+- Are questions aligned to the course objectives, or has content drifted since the assessment was written?
+- Does automatic grading match what a human grader would award, including on partially correct answers?
+- Can a learner see their grade and the feedback, and does the feedback refer to the right question?
+- Retakes: how many are allowed, which attempt counts, and what happens to the earlier ones?
+- What happens if the connection drops mid-assessment? Submitted, lost, or resumable — and does the learner know which?
+
+## Progress and state
+
+The quiet one. A learner completes four of six modules, closes the browser, comes back on a different device next week. Where are they?
+
+Progress tracking, completion criteria, certificates issued at the right threshold, and resumption across devices. None of this is visible on any single screen, which is exactly why it goes untested and why it generates support tickets.
+
+## Accessibility
+
+For a learning platform this is not a nice-to-have. Education providers in most jurisdictions have a legal obligation, and a learner who cannot complete a required course because the quiz is not keyboard-operable has a complaint that does not go away.
+
+What we test: keyboard-only navigation through an entire course including the assessment; screen reader behaviour on question types, which is where custom widgets fall apart; captions and transcripts on video; contrast on the interface, not just the content; and whether progress and error messages are announced rather than only shown.
+
+Automated tooling catches perhaps a third of this. The rest needs someone using NVDA or VoiceOver to actually take the course.
+
+## Performance
+
+Load testing matters more than for most products, because learning traffic is spiky in a way retail is not. Enrolment opens, a deadline approaches, a cohort starts on the same Monday morning. Average load tells you nothing useful; test the peak you can predict from the academic calendar.
+
+## Where we would put the effort
+
+If budget allowed only one area, it would be assessments and progress tracking together — the parts that touch a learner's record. Content errors are visible and get reported. A progress bug silently loses somebody's coursework, and they find out at the worst possible moment.

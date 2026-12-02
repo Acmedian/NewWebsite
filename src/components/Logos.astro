@@ -1,0 +1,86 @@
+---
+/* Client logo wall — two rows drifting in opposite directions.
+   Duplicated once in the DOM so the loop has no visible seam. */
+
+const logos = [
+  { f: 'adobe', n: 'Adobe' },
+  { f: 'samsung', n: 'Samsung' },
+  { f: 'nypd', n: 'New York City Police Department' },
+  { f: 'virgin-mobile', n: 'Virgin Mobile' },
+  { f: 'hollard', n: 'Hollard' },
+  { f: 'friendipay', n: 'FriendiPay' },
+  { f: 'connectbase', n: 'Connectbase' },
+  { f: 'fexle', n: 'Fexle, a Xoriant company' },
+  { f: 'qualityai', n: 'QualityAI' },
+  { f: 'pivotal', n: 'Pivotal Accessibility' },
+  { f: 'paragon', n: 'Paragon Europe' },
+  { f: 'appzlogic', n: 'Appzlogic' },
+  { f: 'arenema', n: 'Arenema' },
+  { f: 'cobalt', n: 'Cobalt Partners' },
+  { f: 'enforcer', n: 'Enforcer' },
+  { f: 'turns', n: 'Turns' },
+  { f: 'rtc', n: 'RTC' },
+  { f: 'zeitblast', n: 'ZeitBlast' },
+  { f: 'ldt', n: 'LDT' },
+  { f: 'sdet', n: 'SDET' },
+];
+
+const half = Math.ceil(logos.length / 2);
+const rowA = logos.slice(0, half);
+const rowB = logos.slice(half);
+---
+<div class="wall" aria-label="Organisations whose products and platforms we have worked on">
+  <div class="track t-a">
+    {[...rowA, ...rowA].map((l, i) => (
+      <div class="chip" aria-hidden={i >= rowA.length ? 'true' : undefined}>
+        <img src={`/logos/${l.f}.png`} alt={i >= rowA.length ? '' : l.n} width="320" height="140" loading="lazy" />
+      </div>
+    ))}
+  </div>
+  <div class="track t-b">
+    {[...rowB, ...rowB].map((l, i) => (
+      <div class="chip" aria-hidden={i >= rowB.length ? 'true' : undefined}>
+        <img src={`/logos/${l.f}.png`} alt={i >= rowB.length ? '' : l.n} width="320" height="140" loading="lazy" />
+      </div>
+    ))}
+  </div>
+</div>
+
+<p class="note r">
+  <a href="/notices">Trademark and engagement notice</a>
+</p>
+
+<style>
+  .wall{display:grid;gap:clamp(10px,1.2vw,16px);overflow:hidden;
+    margin-top:clamp(26px,3.4vw,42px);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+
+  .track{display:flex;gap:clamp(10px,1.2vw,16px);width:max-content}
+  .t-a{animation:drift-a 64s linear infinite}
+  .t-b{animation:drift-b 78s linear infinite}
+  .wall:hover .track{animation-play-state:paused}
+
+  .chip{flex:0 0 auto;width:clamp(132px,15vw,178px);height:clamp(62px,7vw,78px);
+    display:grid;place-items:center;padding:10px clamp(12px,1.4vw,18px);
+    background:rgba(255,255,255,.72);border:1px solid var(--glassline);border-radius:14px;
+    backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+  .chip img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+    filter:grayscale(1) contrast(.92);opacity:.62;
+    transition:filter .45s,opacity .45s}
+  .chip:hover img{filter:none;opacity:1}
+
+  @keyframes drift-a{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes drift-b{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+  @media (prefers-reduced-motion:reduce){
+    .track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+    .wall{-webkit-mask-image:none;mask-image:none}
+    .chip img{filter:none;opacity:1}
+  }
+
+  .note{margin-top:clamp(16px,2vw,22px);font-size:12.5px;color:var(--muted)}
+  .note a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--glassline);
+    padding-bottom:1px;transition:color .3s,border-color .3s}
+  .note a:hover{color:var(--signal);border-color:var(--signal)}
+</style>

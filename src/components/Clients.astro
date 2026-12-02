@@ -1,5 +1,6 @@
 ---
 import { clients } from '../data/site.js';
+import Logos from './Logos.astro';
 const { heading = 'Who we have delivered for' } = Astro.props;
 ---
 <div class="clients">
@@ -13,9 +14,7 @@ const { heading = 'Who we have delivered for' } = Astro.props;
       </li>
     ))}
   </ul>
-  <p class="note">
-    Several of these engagements reached their end client through partner or agency contracts.
-  </p>
+  <Logos />
 </div>
 
 <style>

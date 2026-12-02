@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import { company } from '../data/site.js';
+---
+<Base
+  title="Trademark and engagement notice"
+  description="How Acmedian describes its client engagements, and the basis on which third-party trademarks appear on this site."
+  canonical="/notices"
+>
+  <section class="hero" style="padding-bottom:clamp(30px,4vw,54px)">
+    <Field only={2} />
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span>/</span>
+        <span aria-current="page">Trademark and engagement notice</span>
+      </nav>
+      <p class="eye" style="margin-top:22px">Notice</p>
+      <h1 class="big" style="font-size:clamp(30px,5vw,60px);max-width:20ch">
+        Trademark and engagement notice
+      </h1>
+    </div>
+  </section>
+
+  <section class="light" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap">
+      <article class="prose r">
+        <h2>Client and engagement references</h2>
+        <p>
+          Organisation names and logos appearing on this website identify companies and institutions
+          whose products, platforms or infrastructure {company.legal} has worked on.
+        </p>
+        <p>
+          Some of these organisations are end clients reached through partner, agency or
+          subcontracting arrangements rather than through a direct contract between the organisation
+          and {company.legal}. Where a case study describes such an engagement, the nature of the
+          relationship is set out on that page.
+        </p>
+        <p>
+          References to engagements are a factual record of work delivered. They are not claims of
+          an ongoing commercial relationship, nor of exclusivity, nor of any endorsement of
+          {company.legal} by the organisation named.
+        </p>
+
+        <h2>Trademarks</h2>
+        <p>
+          All trademarks, service marks, trade names and logos appearing on this website are the
+          property of their respective owners. Their use here is nominative — that is, to identify
+          the organisation or product in question — and does not imply any affiliation with,
+          sponsorship by, or endorsement from the trademark owner.
+        </p>
+        <p>
+          If you are a rights holder and would like a mark removed from this website, write to
+          <a href={`mailto:${company.email}`}>{company.email}</a> and we will do so promptly.
+        </p>
+
+        <h2>Figures and outcomes</h2>
+        <p>
+          Figures quoted in case studies are drawn from the engagements they describe and reflect
+          outcomes measured at that time, in that environment. They are not projections, and they
+          are not representations about what any future engagement will achieve.
+        </p>
+
+        <h2>Confidentiality</h2>
+        <p>
+          Some engagements, including those delivered for government departments, are described
+          without naming the client and without technical detail that could compromise the system or
+          the organisation. Where a page omits such detail, it is omitted deliberately.
+        </p>
+      </article>
+    </div>
+  </section>
+</Base>
