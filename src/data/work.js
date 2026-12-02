@@ -60,7 +60,7 @@ export const cases = [
     figures: [
       ['12,000', 'personnel covered'],
       ['4,000+', 'assessed per cycle'],
-      ['5 quarters', 'of repeat assessment'],
+      ['80%+', 'returned to normal stress levels'],
     ],
     anon: 'A Government of India department',
     client: '',
@@ -91,7 +91,7 @@ export const cases = [
         h: 'How it has run',
         p: [
           'Assessment runs in batches of four to four and a half thousand people at a time, across a deployment of twelve thousand. It has now repeated over five quarters, which is what makes the data worth anything: a single survey is a snapshot, five quarters is a trend.',
-          'Across those cycles the department has seen measured stress indicators fall against its own baseline.',
+          'Over four quarters of repeated assessment, more than 80 percent of the personnel who had registered elevated stress returned to normal levels. That is the number the department tracks, and it is only visible because the same people are assessed repeatedly rather than once.',
         ],
       },
     ],
@@ -112,7 +112,7 @@ export const cases = [
     ],
     anon: 'A US network infrastructure provider, for a major municipal police department',
     client: 'CSquared Systems / NYPD',
-    named: false,
+    named: true,
     title: 'Network monitoring for a city-wide public safety network',
     lede:
       'A monitoring and analytics platform for an emergency communications network, where a blind spot is not an inconvenience.',
@@ -159,7 +159,7 @@ export const cases = [
     ],
     anon: 'A US telecommunications company',
     client: 'AT&T',
-    named: false,
+    named: true,
     title: 'On-premise to Azure, without a bad weekend',
     lede:
       'Application and database migration to Azure, with the environments built as code rather than clicked together.',
