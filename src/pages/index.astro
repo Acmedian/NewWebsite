@@ -245,7 +245,12 @@ import { cases, nameOf, quarterOf, yearOf } from '../data/work.js';
   .wcard h3{font-size:clamp(19px,1.9vw,23px);font-weight:400;margin-top:8px}
   .wcard p{font-size:14px;color:var(--muted);margin-top:6px}
   .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
-    gap:clamp(16px,2vw,28px);align-items:start;margin-top:clamp(24px,3vw,36px)}
+    gap:clamp(16px,2vw,28px);align-items:stretch;margin-top:clamp(24px,3vw,36px)}
+  /* Stretching the grid row is not enough on its own: each demo sits under its
+     own label, so the wrapper has to pass the height down to the panel. The
+     two panels carry their own scoped class names, hence :global. */
+  .demos > div{display:flex;flex-direction:column}
+  .demos > div > :global(.veda),.demos > div > :global(.agent){flex:1}
   .demolabel{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#8FB0B4;
     font-weight:600;margin-bottom:12px}
   .flag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
