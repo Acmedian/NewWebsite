@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "acmedian-forms",
+      "database_id": "e0ffa548-32cb-4566-905d-35bfe98b1536"
+    }
+  ]
+}

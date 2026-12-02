@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import Form from '../../components/Form.astro';
 import { company } from '../../data/site.js';
-import { endpoints } from '../../data/cms.js';
+import { settings } from '../../data/cms.js';
 ---
 <Base title="Vendor empanelment" description="Sourcing partners: register with Acmedian to receive client requirements. Standard terms include 60-day notice and non-circumvention." canonical="/staffing/vendor-empanelment">
   <section class="hero" style="padding-bottom:clamp(30px,4vw,52px)">
@@ -28,7 +28,7 @@ import { endpoints } from '../../data/cms.js';
         </ul>
       </div>
 
-      <Form id="vendorForm" endpoint={endpoints.vendor} email={company.email} fallbackSubject="Vendor empanelment">
+      <Form id="vendorForm" endpoint="/api/vendor" email={company.email} fallbackSubject="Vendor empanelment" turnstileKey={settings.turnstileKey}>
         <fieldset>
           <legend>Company</legend>
           <div class="rowf">
@@ -87,6 +87,9 @@ import { endpoints } from '../../data/cms.js';
       </Form>
     </div>
   </section>
+  {settings.turnstileKey && (
+    <script is:inline async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+  )}
 </Base>
 
 <style>

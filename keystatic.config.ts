@@ -42,7 +42,13 @@ export default config({
         }),
         vendorEndpoint: fields.text({
           label: 'Vendor empanelment endpoint',
-          description: 'Empty means the form falls back to a pre-filled email.',
+          description:
+            'Legacy field. The vendor form now posts to /api/vendor and stores submissions in D1, so this can stay empty.',
+        }),
+        turnstileKey: fields.text({
+          label: 'Turnstile site key',
+          description:
+            'The public site key from Cloudflare Turnstile. Empty means the vendor form runs without a spam check. The secret key is a Worker secret, not set here.',
         }),
         announcement: fields.object(
           {

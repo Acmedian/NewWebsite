@@ -3,10 +3,25 @@
    With an endpoint configured it posts as multipart/form-data and shows a
    result inline. Without one it says so and offers email, rather than
    swallowing someone's CV into nowhere. */
-const { id, endpoint = '', fallbackSubject = 'Website enquiry', email, children } = Astro.props;
+const { id, endpoint = '', fallbackSubject = 'Website enquiry', email, turnstileKey = '', children } = Astro.props;
 ---
 <form class="af" id={id} data-endpoint={endpoint} data-email={email} data-subject={fallbackSubject} novalidate>
   <slot />
+
+  {/* Hidden from people, tempting to bots. Never shown, never focusable. */}
+  <div class="hp" aria-hidden="true">
+    <label>
+      <span class="lb">Website</span>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  {turnstileKey && (
+    <div class="ts" data-sitekey={turnstileKey}>
+      <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="light"></div>
+    </div>
+  )}
+
   <div class="actions">
     <button class="btn" type="submit"><span>Submit</span></button>
     <p class="status" role="status" aria-live="polite"></p>
@@ -21,6 +36,9 @@ const { id, endpoint = '', fallbackSubject = 'Website enquiry', email, children 
 
 <style>
   .af{margin-top:clamp(26px,3vw,40px);max-width:760px}
+  .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
+    clip-path:inset(50%);white-space:nowrap}
+  .ts{margin-top:clamp(18px,2vw,24px)}
   .af :global(.rowf){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
     gap:clamp(14px,1.6vw,20px)}
   .af :global(label){display:block;margin-top:clamp(14px,1.6vw,20px)}
@@ -104,13 +122,24 @@ const { id, endpoint = '', fallbackSubject = 'Website enquiry', email, children 
       status.textContent = 'Sending…';
       try {
         const r = await fetch(endpoint, { method: 'POST', body: data });
-        if (!r.ok) throw new Error(String(r.status));
+        /* The handler answers with JSON; anything else we treat by status alone. */
+        let out = {};
+        try { out = await r.json(); } catch { /* not JSON */ }
+
+        if (!r.ok || out.ok === false) {
+          status.textContent = out.error || `Could not send. Please email ${form.dataset.email}.`;
+          status.setAttribute('data-bad', '');
+          if (window.turnstile) window.turnstile.reset();
+          return;
+        }
+
         form.reset();
-        status.textContent = 'Received. We will be in touch.';
+        status.textContent = out.message || 'Received. We will be in touch.';
         status.setAttribute('data-ok', '');
       } catch {
         status.textContent = `Could not send. Please email ${form.dataset.email}.`;
         status.setAttribute('data-bad', '');
+        if (window.turnstile) window.turnstile.reset();
       }
     });
   });

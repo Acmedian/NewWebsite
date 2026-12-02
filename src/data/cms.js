@@ -43,6 +43,7 @@ const slugOf = (path) => path.split('/').slice(-2)[0];
 
 export const settings = {
   upworkProfile: settingsFile.upworkProfile ?? '',
+  turnstileKey: settingsFile.turnstileKey ?? '',
   announcement: settingsFile.announcement ?? { show: false, text: '', href: '' },
 };
 

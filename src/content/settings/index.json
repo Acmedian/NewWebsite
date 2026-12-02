@@ -1,6 +1,11 @@
 {
   "upworkProfile": "https://www.upwork.com/agencies/acmedian/",
+  "cvEndpoint": "",
+  "vendorEndpoint": "",
   "announcement": {
-    "show": false
-  }
+    "show": false,
+    "text": "",
+    "href": ""
+  },
+  "turnstileKey": ""
 }
