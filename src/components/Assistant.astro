@@ -53,7 +53,10 @@ const starters = [
   .sr{position:absolute;left:-9999px}
   /* The ask button is the mountain, not a speech bubble.
      Icon only at rest; the label slides out on hover or focus. */
-  #askBtn{position:fixed;right:clamp(14px,2vw,22px);bottom:clamp(14px,2vw,22px);z-index:70;
+  #askBtn{position:fixed;right:clamp(14px,2vw,22px);z-index:70;
+    /* On a phone the browser's bottom bar sits over anything placed at the
+       viewport edge, so the safe-area inset is what keeps the button whole. */
+    bottom:calc(clamp(14px,2vw,22px) + env(safe-area-inset-bottom,0px));
     display:inline-flex;align-items:center;gap:0;background:var(--ink);color:#fff;border:1px solid #27454A;
     border-radius:999px;padding:0;height:56px;width:56px;cursor:pointer;overflow:hidden;
     box-shadow:0 20px 44px -20px rgba(11,23,24,.9);
@@ -73,8 +76,11 @@ const starters = [
   #askBtn:hover .glyph .sun{animation-duration:1.8s}
   @media (prefers-reduced-motion:reduce){.glyph .sun{animation:none}}
 
-  #askPanel{position:fixed;right:clamp(14px,2vw,22px);bottom:clamp(70px,8vw,82px);z-index:71;
-    width:min(400px,calc(100vw - 28px));max-height:min(620px,calc(100vh - 120px));
+  #askPanel{position:fixed;right:clamp(14px,2vw,22px);z-index:71;
+    bottom:calc(clamp(70px,8vw,82px) + env(safe-area-inset-bottom,0px));
+    width:min(400px,calc(100vw - 28px));
+    max-height:min(620px,calc(100vh - 120px));
+    max-height:min(620px,calc(100dvh - 120px));
     display:flex;flex-direction:column;overflow:hidden;
     background:rgba(255,255,255,.9);backdrop-filter:blur(22px) saturate(160%);
     -webkit-backdrop-filter:blur(22px) saturate(160%);
@@ -104,7 +110,7 @@ const starters = [
     flex:0 0 auto}
   .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .chip{background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:7px 12px;
-    font:500 12.5px/1 Inter,system-ui,sans-serif;color:var(--slate);cursor:pointer}
+    font:500 12.5px/1.35 Inter,system-ui,sans-serif;color:var(--slate);cursor:pointer;text-align:left}
   .chip:hover{border-color:var(--teal);color:var(--signal)}
 
   #askForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:rgba(255,255,255,.6)}
@@ -119,6 +125,21 @@ const starters = [
   .typing i:nth-child(2){animation-delay:.15s}
   .typing i:nth-child(3){animation-delay:.3s}
   @keyframes bounce{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+
+  /* A floating card on a phone fights the launcher for the same corner and
+     loses height to the browser chrome. A bottom sheet has neither problem. */
+  @media (max-width:640px){
+    #askPanel{left:0;right:0;bottom:0;width:auto;
+      max-height:min(84dvh,calc(100dvh - 72px));
+      border-radius:20px 20px 0 0;border-bottom:0}
+    /* The sheet has its own close button, so the launcher is only in the way. */
+    #askBtn[aria-expanded="true"]{display:none}
+    #askForm{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+    /* Stacked, full width and tappable beats four ragged half-rows. */
+    .chips{flex-direction:column;align-items:stretch;gap:8px}
+    .chip{width:100%;padding:11px 14px;font-size:14px}
+    .msg.bot{max-width:100%}
+  }
 </style>
 
 <script>
