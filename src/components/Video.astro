@@ -45,23 +45,92 @@ const { id, title, caption } = Astro.props;
   figcaption{margin-top:12px;font-size:13.5px;color:#9FBFC4}
   figcaption a{color:#9BDCE4;text-decoration:none}
   figcaption a:hover{text-decoration:underline}
-  .vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);display:block}
+  .vid iframe,.vid .mount{width:100%;aspect-ratio:16/9;border:0;border-radius:var(--radius);display:block}
 </style>
 
 <script>
-  document.querySelectorAll('.vid .shell').forEach((shell) => {
-    const img = shell.querySelector('.thumb');
-    if (img) img.addEventListener('error', () => img.setAttribute('data-failed', ''));
+  /* The facade keeps YouTube off the page until someone clicks. Once they do,
+     YouTube is loaded anyway, so from that point we use its player API: it is
+     the only way to know a video has started and to pause the others. Two
+     cards playing over each other is worse than one extra script. */
+  (() => {
+    const players = [];
+    let api = null;
 
-    shell.querySelector('.hit')?.addEventListener('click', () => {
-      const id = shell.dataset.id;
+    function loadApi() {
+      if (api) return api;
+      api = new Promise((resolve, reject) => {
+        /* YouTube's loader calls this one fixed global name. Chain any existing
+           handler rather than replacing it. */
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => { prev?.(); resolve(); };
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.addEventListener('error', reject);
+        document.head.appendChild(s);
+        /* Blocked or slow network: give up and let the caller fall back to a
+           plain embed, which at least plays. */
+        setTimeout(() => reject(new Error('iframe api timeout')), 5000);
+      });
+      return api;
+    }
+
+    /* What we did before the API existed. Still the fallback. */
+    function plainEmbed(mount, id, title) {
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
-      f.title = shell.querySelector('.t')?.textContent ?? 'Video';
+      f.title = title;
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
       f.addEventListener('error', () => window.open(`https://youtu.be/${id}`, '_blank'));
-      shell.replaceWith(f);
+      mount.replaceWith(f);
+    }
+
+    function pauseOthers(current) {
+      players.forEach((p) => {
+        if (p === current) return;
+        try { p.pauseVideo?.(); } catch { /* player torn down */ }
+      });
+    }
+
+    document.querySelectorAll('.vid .shell').forEach((shell) => {
+      const img = shell.querySelector('.thumb');
+      if (img) img.addEventListener('error', () => img.setAttribute('data-failed', ''));
+
+      shell.querySelector('.hit')?.addEventListener('click', async () => {
+        const id = shell.dataset.id;
+        const title = shell.querySelector('.t')?.textContent ?? 'Video';
+
+        /* Swap the card for a mount point first, so the click feels immediate
+           even while the API is still downloading. */
+        const mount = document.createElement('div');
+        mount.className = 'mount';
+        shell.replaceWith(mount);
+
+        try {
+          await loadApi();
+        } catch {
+          plainEmbed(mount, id, title);
+          return;
+        }
+
+        const player = new window.YT.Player(mount, {
+          videoId: id,
+          host: 'https://www.youtube-nocookie.com',
+          playerVars: { autoplay: 1, rel: 0 },
+          events: {
+            onReady: (e) => {
+              try { e.target.getIframe().title = title; } catch { /* no iframe yet */ }
+              e.target.playVideo();
+            },
+            onStateChange: (e) => {
+              if (e.data === window.YT.PlayerState.PLAYING) pauseOthers(e.target);
+            },
+            onError: () => window.open(`https://youtu.be/${id}`, '_blank'),
+          },
+        });
+        players.push(player);
+      });
     });
-  });
+  })();
 </script>

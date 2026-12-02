@@ -153,7 +153,11 @@ import { serviceGroups, products, staffingLinks } from '../data/site.js';
       padding-bottom:max(14px,env(safe-area-inset-bottom))}
     .lvl1{flex-direction:column;align-items:stretch;gap:0}
     .lvl1 > li{border-top:1px solid var(--line)}
-    .lvl1 > li > a,.lvl1 > li > button{width:100%;justify-content:space-between;padding:14px 0}
+    /* The chevron is a 6px square rotated 45deg, which makes its painted box
+       about 8.5px wide and pushes it 1.4px right of where it is laid out.
+       Flush against the edge it overflowed by 3px, and once the menu started
+       clipping that overflow, the arrow lost its right-hand tip. */
+    .lvl1 > li > a,.lvl1 > li > button{width:100%;justify-content:space-between;padding:14px 6px 14px 0}
     .panel{position:static;opacity:1;visibility:visible;transform:none;display:none;background:transparent;
       backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:0}
     .has[data-open] .panel{display:block}
