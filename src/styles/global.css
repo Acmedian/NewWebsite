@@ -25,7 +25,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--mist);color:var(--body);overflow-x:hidden;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -119,6 +119,10 @@ a{color:var(--signal)}
 
 /* ---------- sections ---------- */
 section{position:relative}
+/* .field inside the hero is inset -5% on each side. Every other section
+   clips its own contents; this one did not, which put 18px of page off the
+   right edge. Clipped here rather than on html: a root-level clip breaks
+   position:sticky on the header in Safari. */
 .hero{position:relative;overflow-x:clip;padding:clamp(56px,10vw,120px) 0 clamp(60px,9vw,110px)}
 h1.big{font-size:clamp(40px,8.4vw,118px);font-weight:200;max-width:14ch;margin-top:clamp(14px,2vw,22px)}
 h1.big .w{display:inline-block;opacity:0;transform:translateY(.42em);animation:rise .9s cubic-bezier(.2,.7,.3,1) forwards}

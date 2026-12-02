@@ -10,10 +10,16 @@ const lines = [
   { t: 'warn', text: 'Slide 23 — drag target unreachable by keyboard (WCAG 2.1.1)' },
   { t: 'warn', text: 'Slide 31 — alt text present but describes the file, not the image' },
   { t: 'out', text: 'Self-healing 4 selectors changed since last run' },
-  { t: 'ok',  text: 'Report written · 3 findings for human review' },
+  { t: 'cmd', text: 'qura run --target course.story --rerun-failed' },
+  { t: 'out', text: 'Re-running 3 findings · 1 narration file re-read' },
+  { t: 'ok',  text: 'Slide 12 — copy now matches narration' },
+  { t: 'warn', text: 'Slide 23 — still unreachable by keyboard, needs a developer' },
+  { t: 'ok',  text: 'Slide 31 — alt text rewritten from the image, pending review' },
+  { t: 'out', text: 'Evidence bundle · 48 screenshots · 1 trace' },
+  { t: 'ok',  text: 'Report written · 1 finding for human review' },
 ];
 ---
-<div class="agent r" role="img" aria-label="Example QURA run reporting three findings for human review">
+<div class="agent r" role="img" aria-label="Example QURA run: three findings, two fixed on a re-run, one left for a developer">
   <div class="chrome">
     <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
     <span class="name">qura — course run</span>
