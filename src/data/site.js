@@ -83,14 +83,16 @@ export const products = {
   ],
   rest: [
     { slug: 'dastavez', name: 'Dastavez', short: 'Multilingual document intelligence with OCR', status: 'Deployed · Government' },
-    { slug: 'aegis', name: 'Aegis', short: 'Agentless mobile device management', status: 'Deployed · Defence' },
-    { slug: 'resilience', name: 'Resilience', short: 'Cognitive assessment platform', status: 'Deployed · Defence' },
+    /* AcmeSecure is the suite over Aegis and Resilience, not a sibling of them.
+       It has its own site at acmesecure.in. Keep the three together. */
+    { slug: 'acmesecure', name: 'AcmeSecure', short: 'Wellbeing and mobile security, as one suite', status: 'Deployed · Suite' },
+    { slug: 'aegis', name: 'Aegis', short: 'Mobile security policy enforcement', status: 'Deployed · AcmeSecure' },
+    { slug: 'resilience', name: 'Resilience', short: 'Workforce wellbeing assessment', status: 'Deployed · AcmeSecure' },
     { slug: 'recruitai', name: 'RecruitAI', short: 'Semantic JD-to-CV matching', status: 'In use internally' },
     { slug: 'tenderforge', name: 'TenderForge', short: 'AI-assisted tender documentation', status: 'In use internally' },
     { slug: 'invoicing-portal', name: 'Invoicing Portal', short: 'GST-compliant billing and reconciliation', status: 'In use internally' },
-    { slug: 'time-tracker', name: 'Time Tracker', short: 'Shift and attendance management', status: 'In use internally' },
+    { slug: 'time-and-leave', name: 'Time and Leave', short: 'Time tracking and leave management', status: 'In use internally' },
     { slug: 'competency-meter', name: 'AI Competency Meter', short: 'AI skills assessment across six stages', status: 'In build' },
-    { slug: 'acmesecure', name: 'AcmeSecure', short: 'Security tooling suite', status: 'In build' },
   ],
 };
 
