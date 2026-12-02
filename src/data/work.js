@@ -91,7 +91,7 @@ export const cases = [
         h: 'How it has run',
         p: [
           'Assessment runs in batches of four to four and a half thousand people at a time, across a deployment of twelve thousand. It has now repeated over five quarters, which is what makes the data worth anything: a single survey is a snapshot, five quarters is a trend.',
-          'Over four quarters of repeated assessment, more than 80 percent of the personnel who had registered elevated stress returned to normal levels. That is the number the department tracks, and it is only visible because the same people are assessed repeatedly rather than once.',
+          'Within the first four of those quarters, more than 80 percent of the personnel who had registered elevated stress returned to normal levels. That is the number the department tracks, and it is only visible because the same people are assessed repeatedly rather than once.',
         ],
       },
     ],
